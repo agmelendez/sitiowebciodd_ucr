@@ -1,0 +1,338 @@
+{
+  "version": "1.0",
+  "latestYear": 2026,
+  "excludedFiles": [
+    "CIOdD_DocTrabajo_2605_Crucitas_Interno.docx"
+  ],
+  "methodologyNote": {
+    "badge": "Investigación acelerada con IA",
+    "title": "Cómo se producen los informes acelerados con IA del CIOdD",
+    "summary": "A partir de 2026, el CIOdD incorpora flujos de análisis asistido por inteligencia artificial sobre fuentes oficiales verificables (INEC, CCSS, MEP, Ministerio de Hacienda, SUTEL, MICITT, índices internacionales y registros administrativos), bajo diseño metodológico, auditoría estadística y responsabilidad editorial del equipo investigador de la UCR."
+  },
+  "themes": [
+    {
+      "id": "ia-conocimiento",
+      "name": "IA, Sociedad del Conocimiento e Innovación",
+      "short": "IA e Innovación",
+      "icon": "✦",
+      "accent": "#005da4",
+      "accentSoft": "#e8f4fc",
+      "clusterId": "ia-datos",
+      "description": "Adopción de inteligencia artificial generativa, exposición ocupacional, brecha digital, conectividad, I+D y desempeño en índices globales (ILIA, GII)."
+    },
+    {
+      "id": "educacion-empleo",
+      "name": "Educación, Mercado Laboral y Juventudes",
+      "short": "Educación y Empleo",
+      "icon": "◈",
+      "accent": "#0f6b63",
+      "accentSoft": "#e6f5f3",
+      "clusterId": "juventudes-gobernanza",
+      "description": "Evolución educativa, educación privada 2014–2030, habilidades futuras (WEF, PISA), recomposición del mercado laboral y empleo de personas jóvenes."
+    },
+    {
+      "id": "salud-envejecimiento",
+      "name": "Salud Pública, Epidemiología y Envejecimiento",
+      "short": "Salud y Envejecimiento",
+      "icon": "✚",
+      "accent": "#006994",
+      "accentSoft": "#e6f4fa",
+      "clusterId": "salud-envejecimiento",
+      "description": "Vigilancia epidemiológica (IRAG, IRAS, dengue, bajo peso al nacer), transición demográfica, envejecimiento y protección de personas adultas mayores."
+    },
+    {
+      "id": "economia-presupuesto",
+      "name": "Economía Pública, Presupuesto y Sector Productivo",
+      "short": "Economía y Presupuesto",
+      "icon": "▣",
+      "accent": "#9a4708",
+      "accentSoft": "#fef6e7",
+      "clusterId": "economia-movilidad",
+      "description": "Presupuesto Nacional y ejecución fiscal, evolución macroeconómica, parque empresarial, sector agropecuario, ahorro y endeudamiento de hogares."
+    },
+    {
+      "id": "territorio-ambiente",
+      "name": "Territorio, Ambiente y Movilidad",
+      "short": "Territorio y Ambiente",
+      "icon": "⬡",
+      "accent": "#166534",
+      "accentSoft": "#ecfdf3",
+      "clusterId": "territorio-ambiente",
+      "description": "Desarrollo humano cantonal, perfiles de los 82 cantones, desempeño ambiental (EPI 2026), biodiversidad, congestión vial (Waze) y movilidad segura."
+    },
+    {
+      "id": "seguridad-coyuntura",
+      "name": "Seguridad Ciudadana y Coyuntura",
+      "short": "Seguridad y Coyuntura",
+      "icon": "⚑",
+      "accent": "#204c6f",
+      "accentSoft": "#edf3f8",
+      "clusterId": "juventudes-gobernanza",
+      "description": "Análisis de largo plazo sobre homicidios y crimen organizado en Costa Rica, así como seguimiento prospectivo de riesgos geopolíticos globales."
+    }
+  ],
+  "featuredByYear": {
+    "2026": [
+      "CIOdD_Informe_2621_ILIA_Inteligencia_Artificial",
+      "CIOdD_Informe_2624_IA_Generativa_Empleo",
+      "CIOdD_Informe_2625_Sociedad_Conocimiento",
+      "CIOdD_Informe_2614_Perfiles_Cantonales",
+      "CIOdD_Informe_2619_Presupuesto_Nacional",
+      "CIOdD_Informe_2620_Educacion_Privada_Divulgativa",
+      "CIOdD_Boletin_2601_Tendencias_Epidemiologicas",
+      "CIOdD_Informe_2623_Desempeno_Ambiental_EPI"
+    ]
+  },
+  "overrides": {
+    "CIOdD_Articulo_2601_IDH_Cantonal": {
+      "theme": "territorio-ambiente",
+      "status": "En revisión",
+      "highlight": "Reclasificación estadística de rupturas naturales y validación externa del IDH cantonal.",
+      "related": ["CIOdD_Informe_2614_Perfiles_Cantonales"]
+    },
+    "CIOdD_Articulo_2602_Tres_Vejeces_PAM": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "coedition": "CIOdD-UCR · OMiPYME-UNED",
+      "highlight": "Análisis 2016–2025 de protección económica, trabajo, hogares y mortalidad en personas adultas mayores.",
+      "related": ["CIOdD_Informe_2609_Evolucion_Demografica", "CIOdD_PolicyBrief_2601_Edades_Mercado_Laboral"]
+    },
+    "CIOdD_Boletin_2601_Tendencias_Epidemiologicas": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "highlight": "IRAG −39,7% (7 627 → 4 600 a SE 24) y señales prioritarias comparables 2025–2026.",
+      "related": ["CIOdD_Boletin_2602_Infecciones_Respiratorias", "CIOdD_Boletin_2603_Patrones_Epidemiologicos_SE31-40", "CIOdD_Informe_2602_Enfermedades_Respiratorias"]
+    },
+    "CIOdD_Boletin_2602_Infecciones_Respiratorias": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "highlight": "IRAS −11,7% a SE 40 (1 228 061 → 1 084 740 casos) frente a 2025.",
+      "related": ["CIOdD_Boletin_2601_Tendencias_Epidemiologicas", "CIOdD_Informe_2602_Enfermedades_Respiratorias"]
+    },
+    "CIOdD_Boletin_2603_Patrones_Epidemiologicos_SE31-40": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "highlight": "Dengue alcanza 5 814 casos a SE 40 (+90% en 10 semanas · +35% vs 2025).",
+      "related": ["CIOdD_Boletin_2601_Tendencias_Epidemiologicas", "CIOdD_Boletin_2602_Infecciones_Respiratorias"]
+    },
+    "CIOdD_DocTrabajo_2601_Conflicto_Global": {
+      "theme": "seguridad-coyuntura",
+      "status": "Publicado",
+      "highlight": "Versión 7.0 (día 151): revisión probabilística retrospectiva y corrección metodológica a la baja.",
+      "related": ["CIOdD_Informe_2607_Seguridad_Ciudadana"]
+    },
+    "CIOdD_DocTrabajo_2602_Estafas_PAM_Estado_Arte": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "highlight": "Revisión integrativa con análisis bibliométrico 2006–2026 sobre ciberseguridad en personas adultas mayores.",
+      "related": ["CIOdD_Articulo_2602_Tres_Vejeces_PAM", "CIOdD_Informe_2615_Brecha_Digital"]
+    },
+    "CIOdD_DocTrabajo_2603_Ingles_PISA_INA": {
+      "theme": "educacion-empleo",
+      "status": "Publicado",
+      "coedition": "CIOdD-UCR · OMiPYME-UNED",
+      "highlight": "Insumo técnico para la capacitación docente INA con evidencia de PISA 2000–2025 e IA.",
+      "related": ["CIOdD_Informe_2603_Evolucion_Educacion"]
+    },
+    "CIOdD_DocTrabajo_2604_Educacion_Privada_Nota": {
+      "theme": "educacion-empleo",
+      "status": "Publicado",
+      "highlight": "Síntesis ejecutiva sobre la evolución de primaria, secundaria y educación superior privada.",
+      "related": ["CIOdD_Informe_2620_Educacion_Privada_Divulgativa", "CIOdD_Informe_2628_Educacion_Privada_Tecnico"]
+    },
+    "CIOdD_DocTrabajo_2606_Habilidades_Empleos_WEF": {
+      "theme": "educacion-empleo",
+      "status": "Publicado",
+      "highlight": "Análisis comparado global y de América Latina sobre habilidades y empleos en WEF 2023, 2025 y 2027.",
+      "related": ["CIOdD_Informe_2617_Preparacion_Digital_IA_ENADEL", "CIOdD_Informe_2622_Exposicion_IA_Ocupaciones"]
+    },
+    "CIOdD_Informe_2601_Congestion_Vial_Waze": {
+      "theme": "territorio-ambiente",
+      "status": "Preliminar",
+      "highlight": "Evaluación económica de la congestión vehicular 2019–2026 con integración metodológica de datos Waze.",
+      "related": ["CIOdD_Informe_2604_Transporte_Congestionamiento", "CIOdD_Informe_2612_Movilidad_Segura"]
+    },
+    "CIOdD_Informe_2602_Enfermedades_Respiratorias": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "highlight": "Sistematización 2019–2026 de IRAG, neumonía, COVID-19 y recomendaciones de vigilancia semanal.",
+      "related": ["CIOdD_Boletin_2601_Tendencias_Epidemiologicas", "CIOdD_Boletin_2602_Infecciones_Respiratorias"]
+    },
+    "CIOdD_Informe_2603_Evolucion_Educacion": {
+      "theme": "educacion-empleo",
+      "status": "Publicado",
+      "highlight": "Balance de tres décadas (1994–2025), verificación de alertas y prioridades de política educativa.",
+      "related": ["CIOdD_Informe_2620_Educacion_Privada_Divulgativa", "CIOdD_DocTrabajo_2603_Ingles_PISA_INA"]
+    },
+    "CIOdD_Informe_2604_Transporte_Congestionamiento": {
+      "theme": "territorio-ambiente",
+      "status": "Publicado",
+      "highlight": "Diagnóstico histórico 1994–2025 de infraestructura vial, transporte público y congestionamiento.",
+      "related": ["CIOdD_Informe_2601_Congestion_Vial_Waze", "CIOdD_Informe_2612_Movilidad_Segura"]
+    },
+    "CIOdD_Informe_2605_Biodiversidad_Ambiente": {
+      "theme": "territorio-ambiente",
+      "status": "Publicado",
+      "highlight": "Diagnóstico de problemáticas ambientales y biodiversidad a partir de la serie 1994–2025.",
+      "related": ["CIOdD_Informe_2623_Desempeno_Ambiental_EPI"]
+    },
+    "CIOdD_Informe_2606_Parque_Empresarial": {
+      "theme": "economia-presupuesto",
+      "status": "Publicado",
+      "highlight": "Estructura del parque empresarial costarricense (empresas formales e informales, 1994–2025).",
+      "related": ["CIOdD_Informe_2608_Evolucion_Macroeconomica", "CIOdD_Informe_2616_Composicion_Mercado_Laboral"]
+    },
+    "CIOdD_Informe_2607_Seguridad_Ciudadana": {
+      "theme": "seguridad-coyuntura",
+      "status": "Publicado",
+      "highlight": "Diagnóstico de tres décadas (1994–2025) sobre homicidios, violencia y crimen organizado.",
+      "related": ["CIOdD_Informe_2614_Perfiles_Cantonales", "CIOdD_DocTrabajo_2601_Conflicto_Global"]
+    },
+    "CIOdD_Informe_2608_Evolucion_Macroeconomica": {
+      "theme": "economia-presupuesto",
+      "status": "Publicado",
+      "highlight": "Crecimiento, estabilidad, solvencia, productividad y mercado laboral en Costa Rica (1994–2025).",
+      "related": ["CIOdD_Informe_2619_Presupuesto_Nacional", "CIOdD_Informe_2606_Parque_Empresarial"]
+    },
+    "CIOdD_Informe_2609_Evolucion_Demografica": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "highlight": "Balance demográfico 1994–2025: caída de fecundidad, estructura etaria, longevidad y envejecimiento.",
+      "related": ["CIOdD_Articulo_2602_Tres_Vejeces_PAM", "CIOdD_PolicyBrief_2601_Edades_Mercado_Laboral"]
+    },
+    "CIOdD_Informe_2610_Evolucion_Ciencia_Tecnologia": {
+      "theme": "ia-conocimiento",
+      "status": "Publicado",
+      "highlight": "Trayectoria 1994–2026 en I+D, innovación, infraestructura digital, 4G/5G, IoT e inteligencia artificial.",
+      "related": ["CIOdD_Informe_2625_Sociedad_Conocimiento", "CIOdD_Informe_2618_Indice_Innovacion_GII"]
+    },
+    "CIOdD_Informe_2611_Evolucion_Agropecuario": {
+      "theme": "economia-presupuesto",
+      "status": "Publicado",
+      "highlight": "Balance 1994–2026 de granos básicos, ganadería, empleo rural, productividad y seguridad alimentaria.",
+      "related": ["CIOdD_Informe_2605_Biodiversidad_Ambiente", "CIOdD_Informe_2608_Evolucion_Macroeconomica"]
+    },
+    "CIOdD_Informe_2612_Movilidad_Segura": {
+      "theme": "territorio-ambiente",
+      "status": "Publicado",
+      "highlight": "30 años de deuda en movilidad (1990–2026): siniestralidad vial, seguridad laboral y política pública.",
+      "related": ["CIOdD_Informe_2601_Congestion_Vial_Waze", "CIOdD_Informe_2604_Transporte_Congestionamiento"]
+    },
+    "CIOdD_Informe_2613_Ejecucion_Presupuestaria": {
+      "theme": "economia-presupuesto",
+      "status": "Publicado",
+      "highlight": "Seguimiento del presupuesto modificado versus gasto devengado por título presupuestario.",
+      "related": ["CIOdD_Informe_2619_Presupuesto_Nacional"]
+    },
+    "CIOdD_Informe_2614_Perfiles_Cantonales": {
+      "theme": "territorio-ambiente",
+      "status": "Publicado",
+      "highlight": "Análisis exploratorio de 82 cantones (2022–2025) integrando desarrollo, competitividad y seguridad.",
+      "related": ["CIOdD_Articulo_2601_IDH_Cantonal", "CIOdD_Informe_2607_Seguridad_Ciudadana"]
+    },
+    "CIOdD_Informe_2615_Brecha_Digital": {
+      "theme": "ia-conocimiento",
+      "status": "Publicado",
+      "highlight": "Acceso, equipamiento y uso TIC en hogares y personas (ENAHO 2016–2025 con diseño muestral complejo).",
+      "related": ["CIOdD_Informe_2625_Sociedad_Conocimiento", "CIOdD_Informe_2610_Evolucion_Ciencia_Tecnologia"]
+    },
+    "CIOdD_Informe_2616_Composicion_Mercado_Laboral": {
+      "theme": "educacion-empleo",
+      "status": "Publicado",
+      "highlight": "Mismos ocupados, otro mercado laboral: recomposición II-2019 a II-2026 según microdatos ECE-INEC.",
+      "related": ["CIOdD_Informe_2626_Empleo_Joven", "CIOdD_PolicyBrief_2601_Edades_Mercado_Laboral"]
+    },
+    "CIOdD_Informe_2617_Preparacion_Digital_IA_ENADEL": {
+      "theme": "ia-conocimiento",
+      "status": "Publicado",
+      "coedition": "CIOdD-UCR · OMiPYME-UNED",
+      "highlight": "Índice compuesto de preparación digital de la demanda laboral para IA (ENADEL 2022–2025).",
+      "related": ["CIOdD_Informe_2622_Exposicion_IA_Ocupaciones", "CIOdD_Informe_2624_IA_Generativa_Empleo"]
+    },
+    "CIOdD_Informe_2618_Indice_Innovacion_GII": {
+      "theme": "ia-conocimiento",
+      "status": "Publicado",
+      "highlight": "Tendencia de Costa Rica en el Índice Mundial de Innovación 2011–2026, brechas regionales y FODA.",
+      "related": ["CIOdD_Informe_2621_ILIA_Inteligencia_Artificial", "CIOdD_Informe_2610_Evolucion_Ciencia_Tecnologia"]
+    },
+    "CIOdD_Informe_2619_Presupuesto_Nacional": {
+      "theme": "economia-presupuesto",
+      "status": "En revisión",
+      "highlight": "Reasignaciones por partida, fuentes de financiamiento y modificaciones reales y nominales 2020–2026.",
+      "related": ["CIOdD_Informe_2613_Ejecucion_Presupuestaria", "CIOdD_Informe_2608_Evolucion_Macroeconomica"]
+    },
+    "CIOdD_Informe_2620_Educacion_Privada_Divulgativa": {
+      "theme": "educacion-empleo",
+      "status": "Divulgativo",
+      "coedition": "CIOdD-UCR · OMiPYME-UNED",
+      "highlight": "Versión divulgativa para directores y familias sobre matrícula y demografía 2014–2030.",
+      "related": ["CIOdD_Informe_2628_Educacion_Privada_Tecnico", "CIOdD_DocTrabajo_2604_Educacion_Privada_Nota"]
+    },
+    "CIOdD_Informe_2621_ILIA_Inteligencia_Artificial": {
+      "theme": "ia-conocimiento",
+      "status": "Publicado",
+      "highlight": "Posición y evolución de Costa Rica en el Índice Latinoamericano de Inteligencia Artificial 2023–2026.",
+      "related": ["CIOdD_Informe_2624_IA_Generativa_Empleo", "CIOdD_Informe_2618_Indice_Innovacion_GII"]
+    },
+    "CIOdD_Informe_2622_Exposicion_IA_Ocupaciones": {
+      "theme": "ia-conocimiento",
+      "status": "En revisión",
+      "highlight": "Exposición ocupacional a la IA generativa en Costa Rica (2024–2026) con ECE, ENAHO y Anthropic Economic Index.",
+      "related": ["CIOdD_Informe_2624_IA_Generativa_Empleo", "CIOdD_Informe_2617_Preparacion_Digital_IA_ENADEL"]
+    },
+    "CIOdD_Informe_2623_Desempeno_Ambiental_EPI": {
+      "theme": "territorio-ambiente",
+      "status": "Publicado",
+      "highlight": "Costa Rica obtiene 49,28 pts (puesto 45/177 global, 2.º en ALC) en el Environmental Performance Index 2026.",
+      "related": ["CIOdD_Informe_2605_Biodiversidad_Ambiente"]
+    },
+    "CIOdD_Informe_2624_IA_Generativa_Empleo": {
+      "theme": "ia-conocimiento",
+      "status": "Publicado",
+      "highlight": "Uso observado multiplataforma (Claude, ChatGPT), exposición y adopción laboral 2019–2026.",
+      "related": ["CIOdD_Informe_2622_Exposicion_IA_Ocupaciones", "CIOdD_Informe_2626_Empleo_Joven", "CIOdD_Informe_2621_ILIA_Inteligencia_Artificial"]
+    },
+    "CIOdD_Informe_2625_Sociedad_Conocimiento": {
+      "theme": "ia-conocimiento",
+      "status": "En revisión",
+      "highlight": "Informe CIOdD 2026 (22 793 palabras, 45 tablas): contraste 2006–2026 de SUTEL, FONATEL, MICITT e INEC.",
+      "related": ["CIOdD_Informe_2615_Brecha_Digital", "CIOdD_Informe_2610_Evolucion_Ciencia_Tecnologia"]
+    },
+    "CIOdD_Informe_2626_Empleo_Joven": {
+      "theme": "educacion-empleo",
+      "status": "Publicado",
+      "highlight": "Empleo de jóvenes de 15 a 35 años por grupos quinquenales (11 trimestres ECE: I-2024 a III-2026).",
+      "related": ["CIOdD_Informe_2616_Composicion_Mercado_Laboral", "CIOdD_Protocolo_2601_Persona_Joven"]
+    },
+    "CIOdD_Informe_2627_Bajo_Peso_Nacer": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "highlight": "Proporción de nacimientos hospitalarios con bajo peso subió de 7,25% a 8,54% (CCSS 2007–2025).",
+      "related": ["CIOdD_Informe_2609_Evolucion_Demografica", "CIOdD_Boletin_2601_Tendencias_Epidemiologicas"]
+    },
+    "CIOdD_Informe_2628_Educacion_Privada_Tecnico": {
+      "theme": "educacion-empleo",
+      "status": "En revisión",
+      "highlight": "Escenarios de matrícula 2014–2030 con microdatos ENAHO, ECE, MEP y Estadísticas Vitales.",
+      "related": ["CIOdD_Informe_2620_Educacion_Privada_Divulgativa", "CIOdD_DocTrabajo_2604_Educacion_Privada_Nota"]
+    },
+    "CIOdD_PolicyBrief_2601_Edades_Mercado_Laboral": {
+      "theme": "salud-envejecimiento",
+      "status": "Publicado",
+      "highlight": "Transiciones, exclusiones y envejecimiento en el mercado laboral costarricense 2025–2026.",
+      "related": ["CIOdD_Articulo_2602_Tres_Vejeces_PAM", "CIOdD_Informe_2616_Composicion_Mercado_Laboral"]
+    },
+    "CIOdD_Propuesta_2601_Ahorro_Endeudamiento": {
+      "theme": "economia-presupuesto",
+      "status": "Publicado",
+      "highlight": "Propuesta integral sobre ahorro, finanzas del hogar y endeudamiento en Costa Rica (2018–2026).",
+      "related": ["CIOdD_Informe_2608_Evolucion_Macroeconomica"]
+    },
+    "CIOdD_Protocolo_2601_Persona_Joven": {
+      "theme": "educacion-empleo",
+      "status": "Protocolo",
+      "highlight": "Protocolo de datos v0.1 (ENAHO, ECE, MEP): catálogo de variables y matriz de cruces.",
+      "related": ["CIOdD_Informe_2626_Empleo_Joven"]
+    }
+  }
+}

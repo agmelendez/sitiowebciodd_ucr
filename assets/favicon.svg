@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Universidad de Costa Rica · CIOdD">
+  <rect width="64" height="64" rx="12" fill="#0c344e"/>
+  <rect x="0" y="0" width="64" height="10" rx="12" fill="#41ade7"/>
+  <rect x="0" y="6" width="64" height="4" fill="#41ade7"/>
+  <text x="32" y="34" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="0.5">UCR</text>
+  <line x1="12" y1="41" x2="52" y2="41" stroke="#41ade7" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="32" y="54" text-anchor="middle" fill="#bceeff" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">CIOdD</text>
+</svg>

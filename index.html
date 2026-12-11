@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="es-CR" data-theme="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica (CIOdD): informes acelerados con IA por año, investigación activa 2024–2027, observatorios, mapa vectorial de Costa Rica y datos abiertos.">
+  <title>Centro de Investigación Observatorio del Desarrollo · Universidad de Costa Rica</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <!-- 1. Cintillo Institucional UCR (OCI) + Acceso a Accesibilidad Nativa (CI-ACP-L01) -->
+  <div class="ucr-ribbon" role="region" aria-label="Barra institucional de la Universidad de Costa Rica y accesibilidad">
+    <div class="container ucr-ribbon-inner">
+      <div class="ribbon-left">
+        <a href="https://www.ucr.ac.cr" target="_blank" rel="noopener noreferrer">Universidad de Costa Rica · ucr.ac.cr ↗</a>
+        <a class="ribbon-hide-mobile" href="https://vinv.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">Vicerrectoría de Investigación</a>
+        <a class="ribbon-hide-mobile" href="https://transparencia.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">UCR Transparente</a>
+      </div>
+      <div class="ribbon-right">
+        <a class="ribbon-hide-mobile" href="https://www.kerwa.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" title="Abrir Repositorio Institucional Kérwá UCR">Kérwá</a>
+        <button type="button" class="ribbon-link-btn ribbon-hide-mobile" data-open-dialog="accessibilityDialog" title="Consultar la Declaración de Accesibilidad (CI-ACP-L01)">Declaración de accesibilidad</button>
+        <button type="button" id="a11yToggle" class="a11y-toggle-btn" aria-expanded="false" aria-controls="a11yBar" title="Abrir barra de controles nativos de accesibilidad">
+          <span aria-hidden="true">♿</span> Accesibilidad (CI-ACP-L01)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra desplegable de Accesibilidad Nativa WCAG 2.2 AA -->
+  <div id="a11yBar" class="a11y-bar" role="region" aria-label="Controles nativos de accesibilidad" hidden>
+    <div class="container a11y-bar-inner">
+      <strong>Controles nativos de accesibilidad (CI-ACP-L01 · sin plugins externos):</strong>
+      <div class="a11y-controls">
+        <button type="button" id="btnFontDec" class="a11y-chip" aria-label="Disminuir tamaño de texto">A−</button>
+        <button type="button" id="btnFontReset" class="a11y-chip" aria-label="Restablecer tamaño de texto">A</button>
+        <button type="button" id="btnFontInc" class="a11y-chip" aria-label="Aumentar tamaño de texto">A+</button>
+        <button type="button" id="btnLightMode" class="a11y-chip" aria-pressed="false">Todo en modo claro</button>
+        <button type="button" id="btnHighContrast" class="a11y-chip" aria-pressed="false">Alto contraste</button>
+        <button type="button" id="btnReduceMotion" class="a11y-chip" aria-pressed="false">Pausar animaciones</button>
+        <button type="button" id="btnUnderlineLinks" class="a11y-chip" aria-pressed="false">Subrayar enlaces</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Encabezado principal (Obsidiana neutra estilo OpenAI / NASA) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#inicio" data-nav-view="inicio" aria-label="Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica — Inicio" title="Ir al inicio del portal CIOdD-UCR">
+        <img src="assets/ciodd-ucr-logo.svg" alt="Universidad de Costa Rica · Centro de Investigación Observatorio del Desarrollo (CIOdD)" title="Universidad de Costa Rica · CIOdD" width="477" height="65">
+      </a>
+
+      <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" data-nav-view="inicio" aria-current="page">Inicio</a>
+        <a href="#informes" data-nav-view="informes">Informes</a>
+        <a href="#proyectos" data-nav-view="proyectos">Proyectos</a>
+        <a href="#observatorios" data-nav-view="observatorios">Observatorios</a>
+        <a href="#blog" data-nav-view="blog">Blog</a>
+        <a href="#nosotros" data-nav-view="nosotros">Nosotros</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-btn" data-open-cmd aria-label="Abrir accesos rápidos y buscador" title="Abrir búsqueda instantánea y accesos rápidos (Ctrl+K / ⌘K)">
+          <span aria-hidden="true">⚡</span> Accesos <kbd>⌘K</kbd>
+        </button>
+        <button type="button" id="menuToggle" class="cmd-btn menu-toggle" aria-expanded="false" aria-controls="mainNav" title="Desplegar menú de navegación">
+          Menú
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <!-- ==================== VISTA 1: INICIO (HERO + BUSCADOR IA + MAPA + ACCESOS) ==================== -->
+    <div class="page-view is-active" data-view="inicio">
+    <!-- BLOQUE 1 (OSCURO OBSIDIANA UCR): HERO + BUSCADOR IA + MAPA REAL VECTORIAL DE COSTA RICA -->
+    <section class="hero" id="copiloto-ia" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="live-pill"><span class="pulse-dot" aria-hidden="true"></span> Vicerrectoría de Investigación · Estrategia 2027 · Datos Abiertos e IA</span>
+          <h1 id="hero-title">
+            Centro de Investigación <span class="accent-text">Observatorio del Desarrollo</span>
+            <span class="hero-ucr-sub">de la Universidad de Costa Rica</span>
+          </h1>
+          <p class="hero-sub">
+            Investigación activa (2024–2027), resultados accesibles, visualización geoespacial y herramientas de inteligencia artificial para orientar decisiones sobre el desarrollo integral de Costa Rica.
+          </p>
+
+          <!-- Buscador / Copiloto IA -->
+          <div class="ai-box" role="search" aria-label="Buscador inteligente del Centro de Investigación Observatorio del Desarrollo">
+            <form id="aiForm" class="ai-input-row">
+              <label for="aiInput" class="sr-only">Consultá investigaciones activas, resultados o datos del CIOdD</label>
+              <input id="aiInput" type="search" placeholder="Consultá con IA sobre proyectos activos, IA ética, salud o cantones...">
+              <button type="submit" class="btn btn-cyan">Procesar con IA →</button>
+            </form>
+            <div class="ai-prompts" aria-label="Consultas rápidas sugeridas">
+              <button type="button" class="prompt-chip" data-ai-prompt="IA ética y brecha digital">✦ IA Ética y Brecha Digital</button>
+              <button type="button" class="prompt-chip" data-ai-prompt="Salud respiratoria y envejecimiento">✦ Salud y Envejecimiento</button>
+              <button type="button" class="prompt-chip" data-ai-prompt="Sostenibilidad cantonal y agua 2050">✦ Cantones y Ambiente 2050</button>
+              <button type="button" class="prompt-chip" data-ai-prompt="Juventudes, elecciones y regla fiscal">✦ Juventudes y Regla Fiscal</button>
+            </div>
+            <div id="aiResponse" class="ai-response" role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
+        <!-- DIAGRAMA SVG #1: MAPA REAL VECTORIAL DE COSTA RICA (7 PROVINCIAS DESDE GEOJSON) -->
+        <aside class="map-stage" aria-label="Radar territorial interactivo con el mapa real vectorial de Costa Rica">
+          <div class="map-stage-head">
+            <span>● Mapa Vectorial Real · Costa Rica (7 Provincias)</span>
+            <span>5 Ejes Activos</span>
+          </div>
+
+          <svg id="crMapSvg" class="cr-map-svg" viewBox="0 0 460 360" role="img" aria-label="Mapa vectorial oficial de las 7 provincias de Costa Rica con nodos interactivos de investigación activa del CIOdD">
+            <defs>
+              <linearGradient id="crProvFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#41ade7" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#005da4" stop-opacity="0.20"/>
+              </linearGradient>
+              <linearGradient id="crProvActive" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00c0f3" stop-opacity="0.52"/>
+                <stop offset="100%" stop-color="#005da4" stop-opacity="0.38"/>
+              </linearGradient>
+              <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Grilla sutil de coordenadas -->
+            <g stroke="rgba(166,200,223,0.12)" stroke-width="1">
+              <line x1="20" y1="70" x2="440" y2="70"/>
+              <line x1="20" y1="145" x2="440" y2="145"/>
+              <line x1="20" y1="220" x2="440" y2="220"/>
+              <line x1="20" y1="295" x2="440" y2="295"/>
+            </g>
+            <!-- Provincias reales inyectadas desde GeoJSON -->
+            <g id="crMapProvinces"></g>
+            <g id="crMapBeams"></g>
+            <g id="crMapNodes"></g>
+          </svg>
+
+          <div id="mapHud" class="map-hud" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2 (BLANCO PURO — RESPIRO EDITORIAL): GESTIÓN DE ACCESOS RÁPIDOS -->
+    <nav class="quick-dock" aria-label="Gestión de accesos rápidos">
+      <div class="container quick-grid">
+        <a class="quick-item quick-item-highlight" href="#informes">
+          <strong>✦ Informes 2026 (PDF)</strong>
+          <span>41 informes acelerados con IA · 6 temáticas</span>
+        </a>
+        <a class="quick-item" href="#proyectos">
+          <strong>◉ Proyectos y Documentos</strong>
+          <span>151 proyectos · 32 PDFs históricos</span>
+        </a>
+        <a class="quick-item" href="#blog">
+          <strong>📰 Blog y Publicaciones</strong>
+          <span>22 notas + 7 destacados</span>
+        </a>
+        <a class="quick-item" href="#nosotros">
+          <strong>◈ Nosotros y Equipo</strong>
+          <span>Dirección, investigadores y alianzas</span>
+        </a>
+        <a class="quick-item" href="#investigacion-viva" data-jump-viz="constellation">
+          <strong>⬡ Explorador SVG</strong>
+          <span>Constelación, Sankey y Línea de Tiempo</span>
+        </a>
+        <button type="button" class="quick-item" data-open-dialog="historicalDialog">
+          <strong>⧗ Archivo SIGPRO (153)</strong>
+          <span>Memoria histórica 2001–2027</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- BLOQUE 2B (ARENA EDITORIAL): VITRINA DE INFORMES DESTACADOS DEL AÑO -->
+    <section class="section section-stone home-featured-reports" id="informes-destacados" aria-labelledby="homeFeaturedReportsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Producción anual acelerada con IA · Acceso abierto en PDF</p>
+            <h2 id="homeFeaturedReportsTitle">Informes destacados 2026</h2>
+            <p id="homeFeaturedReportsSubtitle">Selección prioritaria de informes técnicos, boletines y análisis acelerados con IA organizados por año y por las 6 temáticas del CIOdD.</p>
+          </div>
+          <div class="home-featured-actions">
+            <a class="btn btn-azul btn-sm" href="#informes">Explorar toda la vitrina →</a>
+          </div>
+        </div>
+
+        <div class="home-year-strip">
+          <span class="muted-note">Ir directo por año:</span>
+          <div id="homeFeaturedYearLinks" class="pill-bar light-pills" style="margin:0" aria-label="Saltar a informes por año"></div>
+        </div>
+
+        <div id="homeFeaturedReportsGrid" class="reports-grid reports-grid-featured"></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ==================== VISTA 1B: INFORMES POR AÑO Y VITRINA TEMÁTICA ==================== -->
+    <div class="page-view" data-view="informes" hidden>
+    <section class="section section-white-clean" id="informes-anuales" aria-labelledby="reports-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Producción Científica por Año · Acelerados con IA · Acceso Abierto en PDF</p>
+            <h1 id="reports-title" class="view-title">Vitrina de informes por año y temática</h1>
+            <p>Archivo anual del CIOdD diseñado para consultar, filtrar y descargar en PDF etiquetado nuestros informes acelerados con IA y publicaciones históricas en <strong>6 temáticas estratégicas</strong>.</p>
+          </div>
+          <div class="pill-bar light-pills" style="margin:0" role="tablist" aria-label="Cambiar modo de presentación de informes">
+            <button type="button" class="pill-btn" data-repview-mode="vitrina" aria-pressed="true">◉ Vitrina temática</button>
+            <button type="button" class="pill-btn" data-repview-mode="catalogo" aria-pressed="false">☰ Explorador completo</button>
+          </div>
+        </div>
+
+        <!-- Selector anual + KPIs + Nota metodológica IA -->
+        <div class="reports-year-bar">
+          <div id="reportsYearTabs" class="year-tabs" role="tablist" aria-label="Seleccionar año de informes"></div>
+          <div id="reportsYearKpis" class="reports-kpi-strip" aria-live="polite"></div>
+        </div>
+
+        <details id="reportsMethodologyNote" class="ia-method-details">
+          <summary><span class="ia-spark-badge">✦ Investigación acelerada con IA</span> Conocé la metodología, fuentes oficiales y validación del CIOdD</summary>
+          <p id="reportsMethodologyBody"></p>
+        </details>
+
+        <!-- Riel interactivo de 6 temáticas -->
+        <div class="reports-themes-wrap">
+          <div class="subhead-row">
+            <h2>Explorar por temática (6 áreas)</h2>
+            <button type="button" id="reportsResetThemeBtn" class="link-btn" hidden>Ver las 6 temáticas</button>
+          </div>
+          <div id="reportsThemeRail" class="theme-showcase-grid" role="group" aria-label="Filtrar informes por temática"></div>
+        </div>
+
+        <!-- Filtros combinables -->
+        <div class="filter-panel">
+          <div class="filter-row">
+            <label for="reportsSearchInput" class="sr-only">Buscar informe por título, código, tema o palabra clave</label>
+            <input id="reportsSearchInput" class="filter-input" type="search" placeholder="Buscar por tema, título o código (ILIA, Presupuesto, Cantones, Educación, IRAG, Waze)...">
+            <select id="reportsTypeFilter" class="filter-select" aria-label="Filtrar por tipo de documento">
+              <option value="all">Todas las tipologías</option>
+            </select>
+            <label class="filter-toggle">
+              <input type="checkbox" id="reportsAiOnlyToggle">
+              <span>Solo acelerados con IA</span>
+            </label>
+            <button type="button" id="reportsClearFiltersBtn" class="btn btn-sm btn-ghost-light" hidden>Limpiar filtros</button>
+          </div>
+          <div class="filter-row filter-row-between">
+            <span id="reportsCount" class="filter-status" role="status" aria-live="polite"></span>
+            <span class="muted-note">Todos los informes se abren en formato PDF accesible con vista previa de gráficos y cita APA 7.</span>
+          </div>
+        </div>
+
+        <!-- Vitrina por temática o Explorador completo -->
+        <div id="reportsShowcaseContent" aria-live="polite"></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ==================== VISTA 2: PROYECTOS, BIBLIOTECA PDF Y EXPLORADOR SVG ==================== -->
+    <div class="page-view" data-view="proyectos" hidden>
+    <section class="section section-white-clean" id="proyectos-documentos" aria-labelledby="proj-docs-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cartera Activa 2024–2027 · Archivo Institucional · Acceso Abierto</p>
+            <h1 id="proj-docs-title" class="view-title">Proyectos interactivos y biblioteca documental</h1>
+            <p>Buscá entre <strong>151 proyectos</strong> de investigación y acción social con sus <strong>32 informes PDF</strong>, fichas oficiales SIGPRO, repositorio Kérwá, tablero <em>Territorio Vivo</em> y diagramas SVG interactivos.</p>
+          </div>
+          <div class="pill-bar light-pills" style="margin:0" role="tablist" aria-label="Cambiar vista dentro de Proyectos">
+            <button type="button" class="pill-btn" data-projview-tab="catalog" aria-pressed="true">◉ Proyectos (151)</button>
+            <button type="button" class="pill-btn" data-projview-tab="documents" aria-pressed="false">📄 Biblioteca PDF (32)</button>
+            <button type="button" class="pill-btn" data-projview-tab="svg" aria-pressed="false">✦ Explorador SVG</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Catálogo Interactivo de Proyectos -->
+        <div id="projectsCatalogPanel">
+          <div class="filter-panel">
+            <div class="filter-row">
+              <label for="projCatalogSearch" class="sr-only">Buscar proyecto por título, código, tema o investigador</label>
+              <input id="projCatalogSearch" class="filter-input" type="search" placeholder="Buscar por código (C4522, C6723), título, investigador o tema...">
+              <select id="projStatusFilter" class="filter-select" aria-label="Filtrar por estado del proyecto">
+                <option value="all">Todos los estados</option>
+                <option value="Vigente">Vigentes / Activos</option>
+                <option value="Reciente">Recientes con resultado</option>
+                <option value="Histórico">Históricos migrados</option>
+              </select>
+              <select id="projModalityFilter" class="filter-select" aria-label="Filtrar por modalidad">
+                <option value="all">Todas las modalidades</option>
+                <option value="Investigación">Investigación</option>
+                <option value="Acción Social">Acción Social</option>
+                <option value="Asociado">Asociado</option>
+              </select>
+              <label class="filter-toggle">
+                <input type="checkbox" id="projDocsOnlyToggle">
+                <span>Solo con documentos</span>
+              </label>
+            </div>
+            <div class="filter-row filter-row-between">
+              <div id="projClusterPills" class="pill-bar light-pills" style="margin:0" role="group" aria-label="Filtrar proyectos por eje estratégico"></div>
+              <span id="projCatalogCount" class="filter-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div id="projCatalogGrid" class="cards-grid"></div>
+          <div id="projCatalogMoreWrap" class="load-more-wrap" hidden>
+            <button type="button" id="projCatalogMoreBtn" class="btn btn-azul btn-sm">Cargar más proyectos ↓</button>
+          </div>
+        </div>
+
+        <!-- Panel 2: Biblioteca Local de Documentos PDF + Territorio Vivo -->
+        <div id="documentsLibraryPanel" hidden>
+          <div class="territorio-banner">
+            <div>
+              <span class="tag tag-live">Herramienta interactiva abierta</span>
+              <h2>Territorio Vivo · Tablero Power BI del CIOdD</h2>
+              <p>Consultá datos de tu cantón, región o distrito en más de <strong>80 temas</strong> y <strong>250 indicadores</strong> territoriales abiertos.</p>
+            </div>
+            <a class="btn btn-cyan btn-sm" href="https://app.powerbi.com/view?r=eyJrIjoiNGQyOTk0Y2ItMTdhMS00NTY5LTg3YWMtNDViODFhNzY3NDcwIiwidCI6ImFkNjNmZDZmLWE4OTctNDljZS1hZWU5LTRmYzYxNzY1NjY4YSJ9&pageName=ReportSectiond2475ec0d1d52c555a38" target="_blank" rel="noopener noreferrer">Abrir Territorio Vivo ↗</a>
+          </div>
+
+          <div class="filter-panel">
+            <div class="filter-row">
+              <label for="docsSearchInput" class="sr-only">Buscar informe o documento PDF</label>
+              <input id="docsSearchInput" class="filter-input" type="search" placeholder="Buscar informe PDF (ObEn, PROSIC, Respiratorias, Sondeo, IDHC, Libro)...">
+              <span id="docsLibraryCount" class="filter-status" role="status" aria-live="polite"></span>
+            </div>
+            <div id="docsCollectionPills" class="pill-bar light-pills" style="margin:0" role="group" aria-label="Filtrar PDFs por colección"></div>
+          </div>
+
+          <div id="docsLibraryGrid" class="docs-grid"></div>
+        </div>
+
+        <!-- Panel 3: Explorador Visual Multivista SVG (Constelación / Sankey / Línea de Tiempo) -->
+        <div id="svgExplorerPanel" class="svg-explorer-panel section-graphite" hidden>
+          <div class="section-head" id="investigacion-viva">
+            <div>
+              <p class="eyebrow">Investigación Viva · 2024–2027 · Diagramas SVG Interactivos</p>
+              <h2 id="viva-title" style="margin:0 0 0.4rem; font-size:1.45rem; color:var(--ink-on-dark)">Navegá los proyectos activos y sus resultados en tiempo real</h2>
+              <p style="margin:0; color:var(--ink-on-dark-muted)">Elegí cómo procesar el conocimiento del CIOdD: <strong>Constelación Orbital</strong>, <strong>Flujo de Impacto (Sankey)</strong> o <strong>Línea de Tiempo 2024–2027</strong>.</p>
+            </div>
+
+            <div class="viz-switcher" role="tablist" aria-label="Cambiar tipo de diagrama interactivo SVG">
+              <button type="button" class="viz-tab" data-viz-mode="constellation" aria-pressed="true">◉ Constelación Orbital</button>
+              <button type="button" class="viz-tab" data-viz-mode="sankey" aria-pressed="false">⟿ Flujo de Impacto</button>
+              <button type="button" class="viz-tab" data-viz-mode="timeline" aria-pressed="false">◷ Línea de Tiempo</button>
+            </div>
+          </div>
+
+          <div class="viz-toolbar">
+            <div id="clusterFilterBar" class="pill-bar dark-pills" role="group" aria-label="Destacar eje estratégico en el diagrama"></div>
+            <span id="vizLegendHint" class="viz-hint" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="graph-layout">
+            <div class="graph-canvas-wrap">
+              <div id="mainVizContainer"></div>
+            </div>
+            <aside id="vizInspector" class="graph-inspector" aria-live="polite"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ==================== VISTA 3: OBSERVATORIOS (RED NEURONAL + DATOS EN 60 SEGUNDOS) ==================== -->
+    <div class="page-view" data-view="observatorios" hidden>
+    <section class="section section-obsidian" id="observatorios-hub" aria-labelledby="obs-hub-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Arquitectura interactiva de conocimiento · Comunicación pública de la ciencia</p>
+            <h1 id="obs-hub-title" class="view-title" style="color:var(--ink-on-dark)">Observatorios, Red Neuronal y Datos en 60 segundos</h1>
+            <p style="color:var(--ink-on-dark-muted)">Explorá cómo se articulan los observatorios, ejes temáticos y resultados del CIOdD o navegá historias estadísticas accesibles de lectura rápida.</p>
+          </div>
+          <div class="pill-bar dark-pills" style="margin:0" role="tablist" aria-label="Cambiar entre Red Neuronal y Datos en 60 segundos">
+            <button type="button" class="pill-btn" data-obs-tab="red" aria-pressed="true">◈ Red Neuronal</button>
+            <button type="button" class="pill-btn" data-obs-tab="datos" aria-pressed="false">✦ Datos en 60 segundos</button>
+          </div>
+        </div>
+
+        <!-- Panel A: Red Neuronal de Observatorios -->
+        <div id="obsNeuralPanel">
+          <div class="subhead-row" style="margin-bottom:0.85rem">
+            <h2 id="neural-title" style="margin:0; font-size:1.15rem; color:var(--ink-on-dark)">Observatorios → Temas Clave → Proyectos Activos → Estructuras de Salida</h2>
+            <a class="btn btn-ghost-dark btn-sm" href="https://www.kerwa.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">Explorar Kérwá UCR ↗</a>
+          </div>
+          <div class="graph-layout">
+            <div class="graph-canvas-wrap">
+              <svg id="neuralSvg" class="knowledge-svg" viewBox="0 0 920 480" role="img" aria-label="Red neuronal interactiva SVG con 4 capas que conectan observatorios, temas, proyectos y estructuras de salida del CIOdD"></svg>
+            </div>
+            <aside id="neuralInspector" class="graph-inspector" aria-live="polite"></aside>
+          </div>
+        </div>
+
+        <!-- Panel B: Datos en 60 segundos -->
+        <div id="obsDatosPanel" class="obs-datos-card" hidden>
+          <div class="section-head" style="margin-bottom:1.1rem">
+            <div>
+              <p class="eyebrow">Comunicación pública de la ciencia · Políticas UCR 2026–2030</p>
+              <h2 id="stories-title" style="margin:0 0 0.35rem; color:var(--ucr-marino)">Datos en 60 segundos: resultados accesibles</h2>
+              <p style="margin:0; color:var(--ink-muted)">Transformamos informes y series estadísticas en visualizaciones interactivas claras y dinámicas para acercar el valor público de la investigación a toda la sociedad.</p>
+            </div>
+            <div class="pill-bar light-pills" style="margin:0" role="tablist" aria-label="Seleccionar historia visual">
+              <button type="button" class="pill-btn" data-story-tab="salud" aria-pressed="true">Salud Respiratoria</button>
+              <button type="button" class="pill-btn" data-story-tab="cartera" aria-pressed="false">Cartera 2024–2027</button>
+              <button type="button" class="pill-btn" data-story-tab="red" aria-pressed="false">Red UCR</button>
+            </div>
+          </div>
+
+          <div class="story-shell">
+            <div id="storySvgWrap" class="story-svg-wrap"></div>
+            <div id="storyCopyBox" class="story-copy" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ==================== VISTA 4: BLOG Y SALA DE PRENSA ==================== -->
+    <div class="page-view" data-view="blog" hidden>
+    <section class="section section-white-clean" id="blog-ciodd" aria-labelledby="blog-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Blog, Estudios y Sala de Prensa · CIOdD UCR</p>
+            <h1 id="blog-title" class="view-title">Actualidad, estudios y destacados del Observatorio</h1>
+            <p>Explorá las <strong>22 publicaciones</strong> y los <strong>7 destacados institucionales</strong> con búsqueda instantánea, filtro por eje temático, lectura completa y descarga directa de informes PDF.</p>
+          </div>
+        </div>
+
+        <!-- Banda de Destacados -->
+        <div class="highlights-block">
+          <div class="subhead-row">
+            <h2>Destacados institucionales</h2>
+            <span class="muted-note">Publicaciones, estudios y herramientas prioritarias del CIOdD</span>
+          </div>
+          <div id="blogHighlightsRail" class="highlights-grid"></div>
+        </div>
+
+        <!-- Controles nativos del Blog -->
+        <div class="filter-panel">
+          <div class="filter-row">
+            <label for="blogSearchInput" class="sr-only">Buscar publicaciones en el blog del CIOdD</label>
+            <input id="blogSearchInput" class="filter-input" type="search" placeholder="Buscar noticias por tema, investigador(a) o palabra clave (IA, ObEn, PROSIC, Sondeo)...">
+            <label class="filter-toggle">
+              <input type="checkbox" id="blogPdfOnlyToggle">
+              <span>Solo con PDF adjunto</span>
+            </label>
+            <span id="blogCount" class="filter-status" role="status" aria-live="polite"></span>
+          </div>
+          <div id="blogAxisPills" class="pill-bar light-pills" style="margin:0" role="group" aria-label="Filtrar blog por eje temático"></div>
+        </div>
+
+        <div id="blogGrid" class="blog-grid"></div>
+        <div id="blogMoreWrap" class="load-more-wrap" hidden>
+          <button type="button" id="blogMoreBtn" class="btn btn-azul btn-sm">Ver todas las publicaciones ↓</button>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ==================== VISTA 5: NOSOTROS, EQUIPO, ALIANZAS Y CONTACTO ==================== -->
+    <div class="page-view" data-view="nosotros" hidden>
+    <section class="section section-stone" id="nosotros-observatorio" aria-labelledby="nosotros-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Nosotros · Identidad, Gobernanza, Comunidad Académica y Contacto (1997–2026)</p>
+            <h1 id="nosotros-title" class="view-title">Estructura del Observatorio, personas investigadoras y contacto</h1>
+            <p>Conocé la organización interna del CIOdD, el equipo de investigación y apoyo, el organigrama oficial, las redes de cooperación y nuestros canales oficiales de atención.</p>
+          </div>
+          <a class="btn btn-azul btn-sm" href="https://www.cu.ucr.ac.cr/gacetas/2024/a18-2024.pdf" target="_blank" rel="noopener noreferrer">Reglamento R-35-2024 (PDF) ↗</a>
+        </div>
+
+        <div id="nosotrosTabs" class="pill-bar light-pills" role="tablist" aria-label="Secciones de Nosotros y estructura del CIOdD"></div>
+
+        <div id="nosotrosPanel" class="nosotros-panel" aria-live="polite"></div>
+
+        <!-- Bloque de Contacto Oficial, Redes, WhatsApp y Waze integrado -->
+        <div id="comunidad-redes" class="nosotros-contact-block" aria-labelledby="social-title">
+          <div class="social-showcase">
+            <div class="social-copy">
+              <p class="eyebrow">Contacto Oficial · Redes Verificadas · Cómo Llegar al Centro</p>
+              <h2 id="social-title">Conectá con el CIOdD o visitanos en la UCR</h2>
+              <p>Seguí nuestras redes oficiales verificadas, escribinos por WhatsApp institucional o abrí la ruta directa en Waze y Google Maps para llegar al Centro de Investigación Observatorio del Desarrollo.</p>
+            </div>
+            <div id="socialGrid" class="social-official-row" aria-label="Canales oficiales de redes sociales, WhatsApp y Waze del CIOdD"></div>
+          </div>
+
+          <div id="contactHub" class="contact-hub"></div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <!-- BLOQUE 7: PIE DE PÁGINA OFICIAL OCI (#323232) CON ÍCONOS CIRCULARES BLANCOS OFICIALES -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <img class="footer-logo" src="assets/ciodd-ucr-logo.svg" alt="Universidad de Costa Rica · Centro de Investigación Observatorio del Desarrollo (CIOdD)" width="477" height="65">
+        <p><strong>Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica</strong>, adscrito a la Vicerrectoría de Investigación.</p>
+        <p>Montes de Oca, San Pedro, San José. De la Fuente de la Hispanidad 100 m este, 100 m norte, 100 m este y 25 m norte. UCR.</p>
+        <div id="footerSocialIcons" class="footer-circles-row" aria-label="Redes sociales oficiales, WhatsApp y Waze del CIOdD"></div>
+      </div>
+
+      <div>
+        <h2>Secciones del portal</h2>
+        <ul>
+          <li><a href="#inicio">Inicio y Buscador IA</a></li>
+          <li><a href="#informes">Informes por año (Vitrina PDF)</a></li>
+          <li><a href="#proyectos">Proyectos interactivos y PDFs</a></li>
+          <li><a href="#observatorios">Observatorios y Red Neuronal</a></li>
+          <li><a href="#datos-60s">Datos en 60 segundos</a></li>
+          <li><a href="#blog">Blog y sala de prensa</a></li>
+          <li><a href="#nosotros">Nosotros, equipo y alianzas</a></li>
+          <li><a href="#contacto">Contacto, WhatsApp y Waze</a></li>
+          <li><button type="button" class="link-btn" data-open-dialog="historicalDialog">Archivo histórico SIGPRO (153)</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Contacto y ubicación</h2>
+        <ul>
+          <li><a href="mailto:ciodd@ucr.ac.cr">Dirección: ciodd@ucr.ac.cr</a></li>
+          <li><a href="tel:+50625111488">Tel. Dirección: (506) 2511-1488</a></li>
+          <li><a href="tel:+50625114878">Admin. y Prensa: (506) 2511-4878</a></li>
+          <li><a href="https://wa.me/50625114857" target="_blank" rel="noopener noreferrer">WhatsApp: +506 2511-4857 ↗</a></li>
+          <li><a href="https://ul.waze.com/ul?place=ChIJMcV1BpjjoI8RCvBGyYgUByw&ll=9.93400710%2C-84.05327710&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location" target="_blank" rel="noopener noreferrer">Cómo llegar en Waze ↗</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Ecosistema UCR</h2>
+        <ul>
+          <li><a href="https://www.ucr.ac.cr" target="_blank" rel="noopener noreferrer">Portal UCR ↗</a></li>
+          <li><a href="https://vinv.ucr.ac.cr/es/nodo-de-comunicacion-de-la-vicerrectoria-de-investigacion-ucr" target="_blank" rel="noopener noreferrer">Nodo de Comunicación VI ↗</a></li>
+          <li><a href="https://www.kerwa.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">Repositorio Kérwá ↗</a></li>
+          <li><a href="https://transparencia.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">UCR Transparente ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Universidad de Costa Rica · Centro de Investigación Observatorio del Desarrollo (CIOdD). Licencia CC BY-NC-ND 3.0 CR.</span>
+      <div class="footer-bottom-links">
+        <span>Última actualización: 11 de diciembre de 2026</span>
+        <button type="button" class="link-btn" data-open-dialog="accessibilityDialog">Declaración de accesibilidad (CI-ACP-L01)</button>
+        <button type="button" class="link-btn" data-open-dialog="complianceDialog">Marco normativo y seguridad</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Ficha detallada de proyecto / resultados -->
+  <dialog id="projectDialog" class="modal modal-wide" aria-labelledby="projectDialogTitle">
+    <div class="modal-head">
+      <h2 id="projectDialogTitle">Detalle de investigación</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Cerrar ficha" title="Cerrar ventana (Esc)">Cerrar ✕</button>
+    </div>
+    <div class="modal-body" id="projectDialogBody"></div>
+  </dialog>
+
+  <!-- MODAL 1B: Lector completo de publicación del Blog -->
+  <dialog id="blogDialog" class="modal modal-wide" aria-labelledby="blogDialogTitle">
+    <div class="modal-head">
+      <h2 id="blogDialogTitle">Publicación del Blog CIOdD</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Cerrar artículo" title="Cerrar ventana (Esc)">Cerrar ✕</button>
+    </div>
+    <div class="modal-body" id="blogDialogBody"></div>
+  </dialog>
+
+  <!-- MODAL 1C: Ficha interactiva de Informe PDF (Vitrina anual) -->
+  <dialog id="reportDialog" class="modal modal-wide" aria-labelledby="reportDialogTitle">
+    <div class="modal-head">
+      <h2 id="reportDialogTitle">Ficha de informe CIOdD</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Cerrar ficha de informe" title="Cerrar ventana (Esc)">Cerrar ✕</button>
+    </div>
+    <div class="modal-body" id="reportDialogBody"></div>
+  </dialog>
+
+  <!-- MODAL 2: Paleta de Accesos Rápidos (⌘K) -->
+  <dialog id="commandDialog" class="modal" aria-labelledby="commandDialogTitle">
+    <div class="modal-head">
+      <h2 id="commandDialogTitle">⚡ Accesos rápidos y búsqueda instantánea</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Cerrar accesos rápidos" title="Cerrar ventana (Esc)">Cerrar ✕</button>
+    </div>
+    <div class="modal-body">
+      <label for="cmdSearchInput" class="sr-only">Buscar proyecto, sección o publicación</label>
+      <input id="cmdSearchInput" type="search" placeholder="Escribí un tema, código (C4522) o sección..."
+        style="width:100%; padding:0.7rem 0.85rem; border:1px solid var(--border-light); border-radius:6px; margin-bottom:0.85rem">
+      <ul id="cmdResults" style="list-style:none; margin:0; padding:0; display:grid; gap:0.5rem"></ul>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: Archivo Histórico Completo (153 proyectos 2001–2027) -->
+  <dialog id="historicalDialog" class="modal" aria-labelledby="historicalDialogTitle">
+    <div class="modal-head">
+      <h2 id="historicalDialogTitle">Archivo histórico SIGPRO (2001–2027 · 153 proyectos)</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Cerrar archivo histórico" title="Cerrar ventana (Esc)">Cerrar ✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0; font-size:0.88rem; color:var(--ink-muted)">
+        Memoria histórica de 29 años del Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica (Unidad 748). Se resguarda separada para destacar en portada la agenda activa y los resultados recientes.
+      </p>
+      <label for="historicalSearch" class="sr-only">Filtrar archivo histórico</label>
+      <input id="historicalSearch" type="search" placeholder="Buscar por código, año o palabra clave..."
+        style="width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border-light); border-radius:6px; margin-bottom:0.6rem">
+      <p id="historicalCount" style="font-size:0.82rem; font-weight:700; color:var(--ink-muted); margin:0 0 0.6rem"></p>
+      <div class="table-wrap" tabindex="0">
+        <table class="ci-standard-table">
+          <thead><tr><th scope="col">Código</th><th scope="col">Año</th><th scope="col">Proyecto</th><th scope="col">Estado</th></tr></thead>
+          <tbody id="historicalTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 4: El Centro, Gobernanza y Equipo -->
+  <dialog id="centerDialog" class="modal" aria-labelledby="centerDialogTitle">
+    <div class="modal-head">
+      <h2 id="centerDialogTitle">Centro de Investigación Observatorio del Desarrollo · UCR</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Cerrar información del Centro" title="Cerrar ventana (Esc)">Cerrar ✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0">El <strong>Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica (CIOdD)</strong> nació en 1997 como Observatorio del Desarrollo y se consolidó como Centro de Investigación de la Vicerrectoría de Investigación en 2021–2024 (Resolución R-35-2024, Alcance 18-2024).</p>
+      <ul style="padding-left:1.15rem; font-size:0.9rem">
+        <li><strong>Dirección:</strong> M.Sc. Victoria E. Hernández Mora · <strong>Subdirección:</strong> En proceso de nombramiento</li>
+        <li><strong>Jefatura Administrativa:</strong> M.Sc. Johanna Tenorio Quesada · <strong>Apoyo Informático (RID):</strong> Lic. Bernal Calderón Boza</li>
+        <li><strong>Órganos colegiados:</strong> Consejo Asesor, Consejo Científico y Comité Editorial.</li>
+        <li><strong>Comunicación 2027:</strong> Articulado con el Nodo de Comunicación de la Vicerrectoría de Investigación (Políticas Institucionales 2026–2030 y Reglamento de Comunicación Institucional 2024).</li>
+        <li><strong>Contacto directo:</strong> <a href="mailto:ciodd@ucr.ac.cr">ciodd@ucr.ac.cr</a> · Tel. (506) 2511-4878.</li>
+      </ul>
+      <p style="margin-bottom:0">
+        <a class="btn btn-azul btn-sm" href="https://www.cu.ucr.ac.cr/gacetas/2024/a18-2024.pdf" target="_blank" rel="noopener noreferrer">Consultar Reglamento R-35-2024 (PDF) ↗</a>
+      </p>
+    </div>
+  </dialog>
+
+  <!-- MODAL 5: Marco Normativo Nacional e Institucional -->
+  <dialog id="complianceDialog" class="modal" aria-labelledby="complianceDialogTitle">
+    <div class="modal-head">
+      <h2 id="complianceDialogTitle">Marco normativo, seguridad y transparencia · CIOdD UCR</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Cerrar marco normativo" title="Cerrar ventana (Esc)">Cerrar ✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-top:0; font-size:0.9rem; color:var(--ink-muted)">
+        El desarrollo y operación del portal institucional del <strong>Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica</strong> se ajusta al marco normativo nacional y universitario vigente, y la información publicada es propiedad de la UCR (<code>CI-ADS-L01</code>):
+      </p>
+      <ul style="padding-left:1.15rem; font-size:0.89rem; line-height:1.55">
+        <li><strong>Ley N.° 10554 — Acceso a la Información Pública:</strong> Transparencia activa de proyectos, resultados verificables, repositorio Kérwá, gobernanza y canales abiertos de consulta ciudadana.</li>
+        <li><strong>Ley N.° 7600, Ley N.° 8661, Directriz 036 MTSS-MICITT y Lineamiento CI-ACP-L01 (WCAG 2.2 AA / INTE/ISO 40500:2012):</strong> Accesibilidad digital nativa sin <em>overlays</em> de terceros, PDFs etiquetados en la colección 2026 y operación completa por teclado.</li>
+        <li><strong>Ley N.° 8968 y Lineamiento CI-ADS-L01 V2.0 (Seguridad de la Información):</strong> Privacidad por diseño, exclusión de datos personales o sensibles, política estricta <code>Content-Security-Policy</code> sin scripts en línea y custodia institucional de la información.</li>
+        <li><strong>Ley N.° 8292 — Control Interno y Estándares CI-UCR:</strong> Estándar de interfaz gráfica <code>CI-ACP-E01</code>, control de versiones <code>CI-AID-T02</code>, gestión de riesgos <code>CI-URS-M01</code> y continuidad TIC <code>CI-URS-D01</code>.</li>
+        <li><strong>Reporte de incidentes de seguridad de la información (CI-ADS-L01 §4.6):</strong> Cualquier incidente que comprometa la confidencialidad, integridad o disponibilidad puede reportarse al Centro de Informática en <a href="mailto:ci5000@ucr.ac.cr">ci5000@ucr.ac.cr</a>, teléfono <a href="tel:+50625115000">(506) 2511-5000</a> o en <a href="https://ci.ucr.ac.cr" target="_blank" rel="noopener noreferrer">ci.ucr.ac.cr ↗</a>.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- MODAL 6: Apartado Oficial de Accesibilidad (CI-ACP-L01 §6.1) -->
+  <dialog id="accessibilityDialog" class="modal modal-wide" aria-labelledby="accessibilityDialogTitle">
+    <div class="modal-head">
+      <h2 id="accessibilityDialogTitle">Declaración de accesibilidad digital · CIOdD UCR (CI-ACP-L01)</h2>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Cerrar declaración de accesibilidad" title="Cerrar ventana (Esc)">Cerrar ✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="report-modal-highlight" style="border-left-color:#005da4; margin-top:0">
+        <strong>Nivel de cumplimiento alcanzado:</strong> Conforme con <strong>WCAG 2.2 Nivel AA</strong> (norma nacional <code>INTE/ISO 40500:2012</code>), Ley N.° 7600, Ley N.° 8661, Directriz 036 MTSS-MICITT y Lineamiento <code>CI-ACP-L01</code> del Centro de Informática de la UCR.
+      </div>
+
+      <div class="report-modal-specs">
+        <div class="report-spec-box"><span>Estándar web</span><strong>WCAG 2.2 AA</strong></div>
+        <div class="report-spec-box"><span>PDFs 2026 etiquetados</span><strong>41 / 41 (100%)</strong></div>
+        <div class="report-spec-box"><span>Contraste cromático</span><strong>≥ 4.5:1 (AA)</strong></div>
+        <div class="report-spec-box"><span>Última evaluación</span><strong>11 dic. 2026</strong></div>
+      </div>
+
+      <h3 style="margin:0.85rem 0 0.4rem; font-size:0.96rem; color:var(--ucr-marino)">Medidas de accesibilidad implementadas</h3>
+      <ul style="margin:0 0 0.9rem; padding-left:1.2rem; font-size:0.89rem; line-height:1.55">
+        <li>Controles nativos de accesibilidad sin complementos externos: ajuste de escala tipográfica, modo claro, alto contraste, pausa de animaciones y subrayado de enlaces.</li>
+        <li>Navegación completa por teclado (<code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code>, <code>Esc</code> en diálogos modales y enlace <em>Ir al contenido principal</em>).</li>
+        <li>Estructura semántica continua de encabezados (<code>H1–H3</code>), regiones ARIA, textos alternativos descriptivos en imágenes y gráficos, y diagramas vectoriales SVG accesibles.</li>
+        <li><strong>Documentos digitales (CI-ACP-L01 §6.2):</strong> el 100% de la colección anual de informes 2026 (41 documentos) está publicada en <strong>PDF etiquetado</strong>. Los 20 documentos históricos heredados del archivo 2022–2025 que aún carecen de etiquetado semántico se encuentran en proceso gradual de remediación y pueden solicitarse en formato accesible alternativo mediante los canales indicados abajo.</li>
+      </ul>
+
+      <h3 style="margin:0.85rem 0 0.4rem; font-size:0.96rem; color:var(--ucr-marino)">Persona de contacto para consultas de accesibilidad</h3>
+      <div class="report-apa-box" style="margin:0.4rem 0 0.95rem">
+        <p>
+          <strong>Lic. Bernal Calderón Boza</strong> · Apoyo Informático y Responsable de Informática Departamental (RID), CIOdD-UCR.<br>
+          Correo institucional: <a href="mailto:ciodd@ucr.ac.cr">ciodd@ucr.ac.cr</a> · Teléfono: <a href="tel:+50625114878">(506) 2511-4878</a> · WhatsApp institucional: <a href="https://wa.me/50625114857" target="_blank" rel="noopener noreferrer">+506 2511-4857 ↗</a>.
+        </p>
+      </div>
+
+      <h3 style="margin:0.85rem 0 0.4rem; font-size:0.96rem; color:var(--ucr-marino)">Mecanismos de retroalimentación y reporte de barreras</h3>
+      <p style="margin:0 0 0.85rem; font-size:0.89rem; color:var(--ink)">
+        Si identificás alguna barrera de accesibilidad en este portal o requerís un documento del archivo histórico en formato accesible alternativo (PDF etiquetado, Word estructurado o HTML), escribinos directamente indicando la sección o el título del documento. El CIOdD realiza revisiones técnicas de accesibilidad antes de cada despliegue y al menos una vez al año.
+      </p>
+
+      <div class="report-modal-cta">
+        <a class="btn btn-azul btn-sm" href="mailto:ciodd@ucr.ac.cr?subject=Reporte%20de%20accesibilidad%20o%20formato%20alternativo%20-%20Portal%20CIOdD">✉ Reportar barrera o solicitar formato accesible</a>
+        <a class="btn btn-ghost-light btn-sm" href="mailto:ci5000@ucr.ac.cr?subject=Consulta%20soporte%20CI%20-%20Portal%20CIOdD">Soporte Centro de Informática (CI-5000)</a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

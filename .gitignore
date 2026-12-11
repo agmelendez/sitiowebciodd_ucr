@@ -1,0 +1,21 @@
+# Sistema operativo y temporales
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+*.bak
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Activos binarios pesados (~147 MB) regenerables y sincronizados por separado al CDI (CI-AID-T02)
+# Se conserva assets/media/manifest.json para trazabilidad del inventario.
+assets/media/*
+!assets/media/manifest.json
+
+# Paquetes de liberación locales
+*.tar.gz
+*.zip
