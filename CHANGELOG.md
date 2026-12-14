@@ -1,5 +1,17 @@
 # Registro de Cambios (`CHANGELOG.md`) — Portal Web CIOdD · UCR
 
+## [2.5.0] — 2026-12-14
+
+### Rediseño Editorial Claro con Header Azul UCR (`CI-C-11-2016`)
+* **Encabezado institucional:** barra principal en **Azul 1 UCR (`#204C6F`)** con logotipo blanco, borde inferior celeste (`#41ADE7`) e indicador de página activa en ámbar institucional (`#EBA71C`).
+* **Superficies claras y descansadas:** eliminado el fondo azul oscuro del hero de portada y los bloques negros en *Visualizador de proyectos* y *Observatorios*; todo el portal comparte una paleta editorial clara (`#FFFFFF` y papel cálido `#F7F6F2`) con opción de **Modo oscuro** en la barra de accesibilidad.
+
+### Mejoras de claridad, navegación y consistencia
+* **Terminología unificada:** eliminadas todas las menciones visibles a *Constelación*, *Explorador SVG* y *Vitrina*, sustituidas por **Explorador de proyectos**, **Visualizador de proyectos** (*Mapa radial*, *Flujo de impacto*, *Línea de tiempo*) y **Explorar informes**.
+* **Portada y buscador:** eliminado el enunciado `Vicerrectoría de Investigación · Estrategia 2027 · Datos Abiertos e IA`; renombrado el botón `Procesar con IA →` a **Buscar** con lenguaje transparente; actualizado `Informes destacados 2026` a **Informes 2026** con conteo real unificado (43 informes en 2026).
+* **Menú de Temáticas en Informes:** reemplazadas las 6 tarjetas duplicadas por una barra horizontal de menú interactivo con **`Todas las temáticas`** activa por defecto, ícono, contador y resumen contextual al seleccionar un área.
+* **Accesibilidad y navegación:** corregidos roles ARIA `role="tab"` / `aria-selected` en conmutadores de vista, limpiadas flechas direccionales en *Observatorios* y preparado el repositorio para despliegue en **GitHub Pages** (`.nojekyll` e inclusión versionada de `assets/media/`).
+
 ## [2.4.0] — 2026-12-11
 
 ### Vitrina anual de informes acelerados con IA (PDF etiquetados)

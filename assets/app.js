@@ -35,9 +35,9 @@
      ------------------------------------------------------------------------ */
   const VIEW_TITLES = {
     inicio: "Centro de Investigación Observatorio del Desarrollo · Universidad de Costa Rica",
-    informes: "Informes por Año y Vitrina Temática · CIOdD UCR",
-    proyectos: "Proyectos y Biblioteca Documental · CIOdD UCR",
-    observatorios: "Observatorios, Red Neuronal y Datos 60s · CIOdD UCR",
+    informes: "Informes por Año y Temática · CIOdD UCR",
+    proyectos: "Explorador de Proyectos y Biblioteca Documental · CIOdD UCR",
+    observatorios: "Observatorios y Datos en 60 segundos · CIOdD UCR",
     blog: "Blog y Sala de Prensa · CIOdD UCR",
     nosotros: "Nosotros, Equipo, Alianzas y Contacto · CIOdD UCR"
   };
@@ -147,7 +147,7 @@
 
     const state = {
       scale: Number(localStorage.getItem("ciodd_scale") || "1"),
-      theme: localStorage.getItem("ciodd_theme_v3") || "default",
+      theme: localStorage.getItem("ciodd_theme_v4") || "default",
       contrast: localStorage.getItem("ciodd_contrast") || "normal",
       motion: localStorage.getItem("ciodd_motion") || "normal",
       links: localStorage.getItem("ciodd_links") || "normal"
@@ -164,13 +164,13 @@
         const el = document.getElementById(id);
         if (el) el.setAttribute("aria-pressed", String(val));
       };
-      setPressed("btnLightMode", state.theme === "light");
+      setPressed("btnDarkMode", state.theme === "dark");
       setPressed("btnHighContrast", state.contrast === "high");
       setPressed("btnReduceMotion", state.motion === "reduced");
       setPressed("btnUnderlineLinks", state.links === "underline");
 
       localStorage.setItem("ciodd_scale", String(state.scale));
-      localStorage.setItem("ciodd_theme_v3", state.theme);
+      localStorage.setItem("ciodd_theme_v4", state.theme);
       localStorage.setItem("ciodd_contrast", state.contrast);
       localStorage.setItem("ciodd_motion", state.motion);
       localStorage.setItem("ciodd_links", state.links);
@@ -189,7 +189,7 @@
     document.getElementById("btnFontDec")?.addEventListener("click", () => { state.scale = Math.max(0.9, +(state.scale - 0.1).toFixed(2)); applyA11y(); });
     document.getElementById("btnFontReset")?.addEventListener("click", () => { state.scale = 1; applyA11y(); });
     document.getElementById("btnFontInc")?.addEventListener("click", () => { state.scale = Math.min(1.3, +(state.scale + 0.1).toFixed(2)); applyA11y(); });
-    document.getElementById("btnLightMode")?.addEventListener("click", () => { state.theme = state.theme === "light" ? "default" : "light"; applyA11y(); });
+    document.getElementById("btnDarkMode")?.addEventListener("click", () => { state.theme = state.theme === "dark" ? "default" : "dark"; applyA11y(); });
     document.getElementById("btnHighContrast")?.addEventListener("click", () => { state.contrast = state.contrast === "high" ? "normal" : "high"; applyA11y(); });
     document.getElementById("btnReduceMotion")?.addEventListener("click", () => { state.motion = state.motion === "reduced" ? "normal" : "reduced"; applyA11y(); });
     document.getElementById("btnUnderlineLinks")?.addEventListener("click", () => { state.links = state.links === "underline" ? "normal" : "underline"; applyA11y(); });
@@ -230,7 +230,7 @@
       const target = tab === "datos" ? "datos" : "red";
       if (obsNeuralPanel) obsNeuralPanel.hidden = target !== "red";
       if (obsDatosPanel) obsDatosPanel.hidden = target !== "datos";
-      obsTabBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.obsTab === target)));
+      obsTabBtns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.obsTab === target)));
     };
     obsTabBtns.forEach((b) => b.addEventListener("click", () => setObsTab(b.dataset.obsTab)));
     window._setObsTab = setObsTab;
@@ -651,13 +651,13 @@
         .slice(0, 2);
 
       const intro = scored.length || matchedReports.length
-        ? `En la vitrina de informes, cartera activa y blog identifiqué <strong>${matchedReports.length} informes PDF</strong>, <strong>${scored.length} iniciativas</strong> y <strong>${matchedBlog.length} notas</strong> vinculados con tu consulta:`
-        : `No hubo coincidencia exacta para "${esc(rawQuery)}", pero estas son <strong>3 líneas activas prioritarias</strong> del CIOdD:`;
+        ? `Se encontraron <strong>${matchedReports.length} informes PDF</strong>, <strong>${scored.length} proyectos</strong> y <strong>${matchedBlog.length} publicaciones del blog</strong> relacionados con tu búsqueda:`
+        : `No hubo coincidencia exacta para "${esc(rawQuery)}". Te mostramos <strong>3 líneas activas prioritarias</strong> del CIOdD:`;
 
       out.hidden = false;
       out.innerHTML = `
         <div class="ai-response-head">
-          <span>✦ Síntesis CIOdD · Informes ${esc(DATA.meta.latestReportsYear || 2026)} (IA), Proyectos y Blog</span>
+          <span>Resultados de búsqueda · Informes ${esc(DATA.meta.latestReportsYear || 2026)}, Proyectos y Blog</span>
           <button type="button" class="link-btn" id="aiClearBtn" style="font-size:0.76rem">Ocultar</button>
         </div>
         <p>${intro}</p>
@@ -728,8 +728,8 @@
         .map((c) => {
           const isAct = c.id === activeId;
           return `<line x1="${hub.x}" y1="${hub.y}" x2="${c.mapX}" y2="${c.mapY}"
-            stroke="${isAct ? "#00c0f3" : "rgba(65,173,231,0.34)"}"
-            stroke-width="${isAct ? "2.3" : "1.1"}"
+            stroke="${isAct ? "#204c6f" : "rgba(32,76,111,0.22)"}"
+            stroke-width="${isAct ? "2.1" : "1.1"}"
             stroke-dasharray="${isAct ? "5 3" : "2 4"}"/>`;
         })
         .join("");
@@ -748,9 +748,9 @@
           const p = labelPos[c.id] || { dx: 14, dy: 4, anchor: "start" };
           return `<g class="map-node ${isAct ? "active" : ""}" tabindex="0" role="button"
               aria-label="${esc(c.name)}: ${esc(c.metric)}" data-cluster-node="${esc(c.id)}">
-            ${isAct ? `<circle class="map-pulse" cx="${c.mapX}" cy="${c.mapY}" r="11" fill="none" stroke="#00c0f3" stroke-width="2"/>` : ""}
-            <circle cx="${c.mapX}" cy="${c.mapY}" r="11" fill="rgba(0,192,243,0.18)"/>
-            <circle class="core" cx="${c.mapX}" cy="${c.mapY}" r="${isAct ? 6.5 : 4.8}" fill="#00c0f3" stroke="#08131d" stroke-width="1.5"/>
+            ${isAct ? `<circle class="map-pulse" cx="${c.mapX}" cy="${c.mapY}" r="11" fill="none" stroke="#eba71c" stroke-width="2.2"/>` : ""}
+            <circle cx="${c.mapX}" cy="${c.mapY}" r="11" fill="${isAct ? "rgba(235,167,28,0.22)" : "rgba(32,76,111,0.12)"}"/>
+            <circle class="core" cx="${c.mapX}" cy="${c.mapY}" r="${isAct ? 6.5 : 4.8}" fill="${isAct ? "#eba71c" : "#204c6f"}" stroke="#ffffff" stroke-width="1.8"/>
             <text class="map-node-label" x="${c.mapX + p.dx}" y="${c.mapY + p.dy}" text-anchor="${p.anchor}">${esc(c.short)}</text>
           </g>`;
         })
@@ -765,10 +765,10 @@
           <span class="tag tag-live">${esc(activeCluster.metric)}</span>
         </div>
         <p>${esc(activeCluster.headline)}</p>
-        <p style="font-size:0.79rem; margin-bottom:0.7rem"><strong style="color:var(--ucr-cyan)">Resultado destacado:</strong> ${esc(activeCluster.keyResult)}</p>
+        <p style="font-size:0.81rem; margin-bottom:0.75rem"><strong style="color:var(--ucr-azul)">Resultado destacado:</strong> ${esc(activeCluster.keyResult)}</p>
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem">
-          <span style="font-size:0.76rem; color:var(--ink-on-dark-muted)">Foco en mapa: ${esc(provText)} · ${count} proyectos</span>
-          <button type="button" class="btn btn-cyan btn-sm" id="jumpToClusterBtn">Explorar en Constelación SVG →</button>
+          <span style="font-size:0.77rem; color:var(--ink-muted)">Foco en mapa: ${esc(provText)} · ${count} proyectos</span>
+          <button type="button" class="btn btn-azul btn-sm" id="jumpToClusterBtn">Ver en Visualizador de proyectos →</button>
         </div>
       `;
 
@@ -806,11 +806,11 @@
     if (!container || !inspector || !clusterBar) return;
 
     const clusterColors = {
-      "ia-datos": "#00c0f3",
-      "salud-envejecimiento": "#41ade7",
-      "territorio-ambiente": "#38b2ac",
-      "juventudes-gobernanza": "#63b3ed",
-      "economia-movilidad": "#0082d4"
+      "ia-datos": "#204c6f",
+      "salud-envejecimiento": "#006994",
+      "territorio-ambiente": "#3f6212",
+      "juventudes-gobernanza": "#0f6b63",
+      "economia-movilidad": "#9a4708"
     };
 
     let mode = "constellation";
@@ -850,13 +850,13 @@
           ${p.outputs.slice(0, 2).map((o) => `<li><strong>◈ Evidencia verificable</strong>${esc(o)}</li>`).join("")}
         </ul>
         <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.85rem">
-          <button type="button" class="btn btn-cyan btn-sm" data-open-proj="${esc(p.code)}">Ficha completa y enlaces →</button>
-          ${p.links[0] ? `<a class="btn btn-ghost-dark btn-sm" href="${esc(p.links[0].url)}"${p.links[0].url.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(p.links[0].label)} ↗</a>` : ""}
+          <button type="button" class="btn btn-azul btn-sm" data-open-proj="${esc(p.code)}">Ficha completa y enlaces →</button>
+          ${p.links[0] ? `<a class="btn btn-ghost-light btn-sm" href="${esc(p.links[0].url)}"${p.links[0].url.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(p.links[0].label)} ↗</a>` : ""}
         </div>
         <div class="inspector-nav">
-          <button type="button" class="btn btn-ghost-dark btn-sm" id="prevProjBtn" aria-label="Proyecto anterior">← Anterior</button>
+          <button type="button" class="btn btn-ghost-light btn-sm" id="prevProjBtn" aria-label="Proyecto anterior">← Anterior</button>
           <span class="inspector-sub">${idx + 1} / ${list.length} · ${esc(c ? c.short : "")}</span>
-          <button type="button" class="btn btn-ghost-dark btn-sm" id="nextProjBtn" aria-label="Siguiente proyecto">Siguiente →</button>
+          <button type="button" class="btn btn-ghost-light btn-sm" id="nextProjBtn" aria-label="Siguiente proyecto">Siguiente →</button>
         </div>
       `;
 
@@ -872,7 +872,7 @@
     };
 
     const renderConstellation = () => {
-      hintEl.textContent = "Órbita interna: Activos 2026–2027 · Media: Estratégicos / Acción Social · Externa: Resultados 2024–2025";
+      hintEl.textContent = "Anillo interno: Activos 2026–2027 · Medio: Estratégicos / Acción Social · Externo: Resultados 2024–2025";
       const cx = 370, cy = 258;
       const sectorIndex = Object.fromEntries(DATA.clusters.map((c, i) => [c.id, i]));
       const sectorSpan = (Math.PI * 2) / DATA.clusters.length;
@@ -912,7 +912,7 @@
       const spokes = DATA.clusters
         .map((_, i) => {
           const angle = -Math.PI / 2 + (i - 0.5) * sectorSpan;
-          return `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(angle) * 226).toFixed(1)}" y2="${(cy + Math.sin(angle) * 226).toFixed(1)}" stroke="rgba(166,195,214,0.14)" stroke-dasharray="3 5"/>`;
+          return `<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(angle) * 226).toFixed(1)}" y2="${(cy + Math.sin(angle) * 226).toFixed(1)}" stroke="rgba(32,76,111,0.12)" stroke-dasharray="3 5"/>`;
         })
         .join("");
 
@@ -930,22 +930,22 @@
         .map((n) => {
           const inFilter = activeCluster === "all" || n.p.cluster === activeCluster;
           const isSel = n.p.code === selectedNode.p.code;
-          const fill = isSel ? "#ffffff" : n.p.hasResult ? "#00c0f3" : "#005da4";
-          const stroke = isSel ? "#00c0f3" : clusterColors[n.p.cluster] || "#41ade7";
+          const fill = isSel ? "#eba71c" : n.p.hasResult ? "#204c6f" : "#41ade7";
+          const stroke = isSel ? "#204c6f" : clusterColors[n.p.cluster] || "#204c6f";
           const rad = isSel ? 11.5 : n.p.hasResult ? 9 : 7.5;
           const labelY = n.y + (n.y < cy ? (isSel ? -18 : -14) : (isSel ? 24 : 20));
           return `<g class="kg-node ${isSel ? "active" : ""} ${inFilter ? "" : "dimmed"}" tabindex="0" role="button"
               aria-label="${esc(n.p.code)}: ${esc(n.p.title)}" data-orbit-code="${esc(n.p.code)}">
-            ${isSel ? `<circle class="map-pulse" cx="${n.x}" cy="${n.y}" r="14" fill="none" stroke="#00c0f3" stroke-width="2"/>` : ""}
-            <circle cx="${n.x}" cy="${n.y}" r="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 3 : 1.8}"/>
+            ${isSel ? `<circle class="map-pulse" cx="${n.x}" cy="${n.y}" r="14" fill="none" stroke="#eba71c" stroke-width="2.2"/>` : ""}
+            <circle cx="${n.x}" cy="${n.y}" r="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 2.8 : 1.6}"/>
             <text class="svg-label-main" x="${n.x}" y="${labelY}" text-anchor="middle" font-size="${isSel ? "12" : "10.5"}" font-weight="${isSel ? "700" : "600"}">${esc(n.p.code)}</text>
           </g>`;
         })
         .join("");
 
       container.innerHTML = `
-        <svg class="knowledge-svg" viewBox="0 0 740 530" role="img" aria-label="Constelación orbital interactiva SVG con los 21 proyectos activos y recientes del CIOdD">
-          <g fill="none" stroke="rgba(166,195,214,0.18)">
+        <svg class="knowledge-svg" viewBox="0 0 740 530" role="img" aria-label="Mapa radial interactivo con los 21 proyectos activos y recientes del CIOdD">
+          <g fill="none" stroke="rgba(32,76,111,0.16)">
             <circle cx="${cx}" cy="${cy}" r="104" stroke-dasharray="4 4"/>
             <circle cx="${cx}" cy="${cy}" r="162" stroke-dasharray="4 6"/>
             <circle cx="${cx}" cy="${cy}" r="214"/>
@@ -955,15 +955,15 @@
           ${sectorLabels}
           ${nodeEls}
           <g>
-            <circle cx="${cx}" cy="${cy}" r="42" fill="rgba(0,192,243,0.14)"/>
-            <circle cx="${cx}" cy="${cy}" r="33" fill="#0b0e13" stroke="#00c0f3" stroke-width="2.6"/>
+            <circle cx="${cx}" cy="${cy}" r="42" fill="rgba(65,173,231,0.14)"/>
+            <circle cx="${cx}" cy="${cy}" r="33" fill="#204c6f" stroke="#41ade7" stroke-width="2.4"/>
             <text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">CIOdD</text>
-            <text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="#00c0f3" font-size="9.5" font-weight="700">2024–2027</text>
+            <text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="#b8e4f9" font-size="9.5" font-weight="700">2024–2027</text>
           </g>
           <g font-size="11">
-            <circle cx="24" cy="512" r="5" fill="#00c0f3"/><text class="svg-label-muted" x="35" y="516">Con resultado publicado</text>
-            <circle cx="198" cy="512" r="5" fill="#005da4" stroke="#41ade7"/><text class="svg-label-muted" x="209" y="516">En desarrollo activo</text>
-            <circle cx="352" cy="512" r="6" fill="#ffffff" stroke="#00c0f3" stroke-width="2"/><text class="svg-label-muted" x="364" y="516">Seleccionado</text>
+            <circle cx="24" cy="512" r="5.5" fill="#204c6f"/><text class="svg-label-muted" x="35" y="516">Con resultado publicado</text>
+            <circle cx="198" cy="512" r="5.5" fill="#41ade7" stroke="#204c6f"/><text class="svg-label-muted" x="209" y="516">En desarrollo activo</text>
+            <circle cx="352" cy="512" r="6" fill="#eba71c" stroke="#204c6f" stroke-width="2"/><text class="svg-label-muted" x="364" y="516">Seleccionado</text>
           </g>
         </svg>
       `;
@@ -1027,24 +1027,28 @@
         });
       });
 
-      const drawBox = (x, y, w, h, id, title, count, fillBase) => {
+      const drawBox = (x, y, w, h, id, title, count, fillBase, isLightBase = false) => {
         const isSel = selectedFlowKey === id;
+        const bg = isSel ? "#204c6f" : fillBase;
+        const border = isSel ? "#eba71c" : isLightBase ? "#bfd3e2" : "#204c6f";
+        const titleColor = isSel || !isLightBase ? "#ffffff" : "#0c344e";
+        const subColor = isSel ? "#d5eefb" : !isLightBase ? "#cfe9f9" : "#4b5563";
         return `<g class="kg-node ${isSel ? "active" : ""}" tabindex="0" role="button" aria-label="${esc(title)}: ${count}" data-flow-key="${esc(id)}">
-          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${isSel ? "#00c0f3" : fillBase}" stroke="#41ade7" stroke-width="${isSel ? 2.5 : 1.1}"/>
-          <text x="${x + 12}" y="${y + 20}" fill="${isSel ? "#08131d" : "#ffffff"}" font-size="11.5" font-weight="700">${esc(title)}</text>
-          <text x="${x + 12}" y="${y + 35}" fill="${isSel ? "#0c344e" : "#b8e2fa"}" font-size="10">${count} ${count === 1 ? "iniciativa" : "iniciativas"}</text>
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${bg}" stroke="${border}" stroke-width="${isSel ? 2.4 : 1.2}"/>
+          <text x="${x + 12}" y="${y + 20}" fill="${titleColor}" font-size="11.5" font-weight="700">${esc(title)}</text>
+          <text x="${x + 12}" y="${y + 35}" fill="${subColor}" font-size="10">${count} ${count === 1 ? "iniciativa" : "iniciativas"}</text>
         </g>`;
       };
 
       container.innerHTML = `
-        <svg class="knowledge-svg" viewBox="0 0 880 510" role="img" aria-label="Diagrama Sankey interactivo de flujo de conocimiento desde ejes hasta resultados">
-          <text class="svg-label-muted" x="16" y="28" font-size="11" font-weight="700">1. EJES ESTRATÉGICOS</text>
+        <svg class="knowledge-svg" viewBox="0 0 880 510" role="img" aria-label="Diagrama de flujo de impacto desde ejes de investigación hasta resultados">
+          <text class="svg-label-muted" x="16" y="28" font-size="11" font-weight="700">1. EJES DE INVESTIGACIÓN</text>
           <text class="svg-label-muted" x="342" y="28" font-size="11" font-weight="700">2. MODALIDAD UCR</text>
           <text class="svg-label-muted" x="664" y="28" font-size="11" font-weight="700">3. RESULTADOS Y PRODUCTOS</text>
           ${ribbons.join("")}
-          ${leftNodes.map((n) => drawBox(16, n.y, 182, 44, n.id, n.label, n.count, "#1f2630")).join("")}
-          ${midNodes.map((n) => drawBox(342, n.y, 182, 44, n.id, n.label, DATA.activeProjects.filter(n.match).length, "#005da4")).join("")}
-          ${rightNodes.map((n) => drawBox(664, n.y, 200, 42, n.id, n.label, DATA.activeProjects.filter(n.match).length, "#17212b")).join("")}
+          ${leftNodes.map((n) => drawBox(16, n.y, 182, 44, n.id, n.label, n.count, "#f4f8fb", true)).join("")}
+          ${midNodes.map((n) => drawBox(342, n.y, 182, 44, n.id, n.label, DATA.activeProjects.filter(n.match).length, "#2980b9", false)).join("")}
+          ${rightNodes.map((n) => drawBox(664, n.y, 200, 42, n.id, n.label, DATA.activeProjects.filter(n.match).length, "#f8fafc", true)).join("")}
         </svg>
       `;
 
@@ -1086,19 +1090,19 @@
       const rowH = 22, topPad = 54, totalH = Math.max(460, topPad + visible.length * rowH + 36);
 
       container.innerHTML = `
-        <svg class="knowledge-svg" viewBox="0 0 880 ${totalH}" role="img" aria-label="Línea de tiempo interactiva SVG de proyectos activos y recientes 2024 a 2027">
-          ${years.map((yr) => `<g><line x1="${Math.round(xForYear(yr))}" y1="36" x2="${Math.round(xForYear(yr))}" y2="${totalH - 18}" stroke="rgba(166,195,214,0.2)" stroke-dasharray="4 4"/><text class="svg-label-main" x="${Math.round(xForYear(yr))}" y="24" text-anchor="middle" font-size="12" font-weight="700">${yr}</text></g>`).join("")}
+        <svg class="knowledge-svg" viewBox="0 0 880 ${totalH}" role="img" aria-label="Línea de tiempo interactiva de proyectos activos y recientes 2024 a 2027">
+          ${years.map((yr) => `<g><line x1="${Math.round(xForYear(yr))}" y1="36" x2="${Math.round(xForYear(yr))}" y2="${totalH - 18}" stroke="rgba(32,76,111,0.16)" stroke-dasharray="4 4"/><text class="svg-label-main" x="${Math.round(xForYear(yr))}" y="24" text-anchor="middle" font-size="12" font-weight="700">${yr}</text></g>`).join("")}
           ${visible.map((p, idx) => {
             const y = topPad + idx * rowH;
             const [s, e] = parseRange(p);
             const x1 = Math.round(xForYear(s));
             const x2 = Math.max(x1 + 58, Math.round(xForYear(e)));
             const isSel = p.code === selectedCode;
-            const fill = isSel ? "#ffffff" : p.hasResult ? "#00c0f3" : "#005da4";
-            const txtFill = isSel || p.hasResult ? "#08131d" : "#ffffff";
+            const fill = isSel ? "#eba71c" : p.hasResult ? "#204c6f" : "#41ade7";
+            const txtFill = isSel || !p.hasResult ? "#0c344e" : "#ffffff";
             return `<g class="kg-node ${isSel ? "active" : ""}" tabindex="0" role="button" aria-label="${esc(p.code)} ${esc(p.title)}" data-tl-code="${esc(p.code)}">
               <text class="svg-label-muted" x="12" y="${y + 13}" font-size="10.5" font-weight="${isSel ? "700" : "500"}">${esc(p.code)} · ${esc(p.title.slice(0, 24))}…</text>
-              <rect x="${x1}" y="${y}" width="${x2 - x1}" height="17" rx="8.5" fill="${fill}" stroke="#41ade7" stroke-width="${isSel ? 2.4 : 1}"/>
+              <rect x="${x1}" y="${y}" width="${x2 - x1}" height="17" rx="8.5" fill="${fill}" stroke="${isSel ? "#204c6f" : "#204c6f"}" stroke-opacity="${isSel ? "1" : "0.28"}" stroke-width="${isSel ? 2 : 1}"/>
               <text x="${x1 + 10}" y="${y + 12}" fill="${txtFill}" font-size="9.5" font-weight="700">${p.hasResult ? "✦ " : "● "}${esc(p.period)}</text>
             </g>`;
           }).join("")}
@@ -1114,7 +1118,7 @@
     };
 
     const syncClusterPills = () => clusterBar.querySelectorAll("[data-cluster]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cluster === activeCluster)));
-    const syncModeTabs = () => modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vizMode === mode)));
+    const syncModeTabs = () => modeBtns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.vizMode === mode)));
 
     const renderViz = () => {
       syncModeTabs();
@@ -1277,7 +1281,7 @@
           <li><strong>${DATA.meta.resultsCount} iniciativas con productos tangibles</strong> (toolkits, policy briefs, Kérwá y hojas de ruta).</li>
           <li><strong>Memoria histórica preservada:</strong> los 153 proyectos 2001–2027 siguen disponibles en el Archivo Histórico.</li>
         </ul>
-        <a class="btn btn-azul btn-sm" href="#investigacion-viva">Volver a la Constelación SVG ↑</a>
+        <a class="btn btn-azul btn-sm" href="#investigacion-viva">Abrir Visualizador de proyectos →</a>
       `;
     };
 
@@ -1314,7 +1318,7 @@
 
     const runners = { salud: renderSaludStory, cartera: renderCarteraStory, red: renderRedStory };
     tabBtns.forEach((btn) => btn.addEventListener("click", () => {
-      tabBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
       runners[btn.dataset.storyTab]?.();
     }));
     renderSaludStory();
@@ -1431,15 +1435,15 @@
         .map((n) => {
           const isSel = n.id === selectedId;
           const isAct = activeNodes.has(n.id);
-          const fill = isSel ? "#00c0f3" : isAct ? "#17324a" : "#151920";
-          const stroke = isSel ? "#ffffff" : isAct ? "#00c0f3" : "rgba(166,195,214,0.35)";
-          const titleFill = isSel ? "#08131d" : "#f4f7fa";
-          const subFill = isSel ? "#0c344e" : "#9bb0c1";
+          const fill = isSel ? "#204c6f" : isAct ? "#e8f4fc" : "#ffffff";
+          const stroke = isSel ? "#eba71c" : isAct ? "#204c6f" : "#cfd9e2";
+          const titleFill = isSel ? "#ffffff" : "#0c344e";
+          const subFill = isSel ? "#d5eefb" : "#4b5563";
           return `<g class="nn-node ${isAct ? "" : "dimmed"}" tabindex="0" role="button"
               aria-label="${esc(n.layerTitle)}: ${esc(n.label)}" data-nn-id="${esc(n.id)}">
-            ${isSel ? `<rect x="${n.x - 85}" y="${n.y - 27}" width="170" height="54" rx="12" fill="none" stroke="rgba(0,192,243,0.45)" stroke-width="2"/>` : ""}
+            ${isSel ? `<rect x="${n.x - 85}" y="${n.y - 27}" width="170" height="54" rx="12" fill="none" stroke="rgba(235,167,28,0.55)" stroke-width="2.2"/>` : ""}
             <rect x="${n.x - 82}" y="${n.y - 24}" width="164" height="48" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 2.4 : 1.3}"/>
-            <circle cx="${n.x - 68}" cy="${n.y}" r="4.5" fill="${isSel ? "#08131d" : isAct ? "#00c0f3" : "#55687a"}"/>
+            <circle cx="${n.x - 68}" cy="${n.y}" r="4.5" fill="${isSel ? "#eba71c" : isAct ? "#41ade7" : "#94a3b8"}"/>
             <text x="${n.x - 56}" y="${n.y - 3}" fill="${titleFill}" font-size="11" font-weight="700">${esc(n.label)}</text>
             <text x="${n.x - 56}" y="${n.y + 12}" fill="${subFill}" font-size="9.5">${esc(n.sub)}</text>
           </g>`;
@@ -1447,13 +1451,13 @@
         .join("");
 
       svg.innerHTML = `
-        <title>Red Neuronal Interactiva del CIOdD UCR</title>
+        <title>Red de Observatorios y Conocimiento del CIOdD UCR</title>
         ${headersSvg}
         ${edgesSvg}
         ${nodesSvg}
       `;
 
-      // Proyectos vinculados a esta neurona
+      // Proyectos vinculados a este nodo
       const linkedProjects = (sel.projects || [])
         .map((code) => DATA.activeProjects.find((p) => p.code === code))
         .filter(Boolean);
@@ -1461,7 +1465,7 @@
       inspector.innerHTML = `
         <div class="card-meta-row">
           <span class="tag tag-live">${esc(sel.layerTitle)}</span>
-          <span class="inspector-sub">${activeNodes.size} nodos activados</span>
+          <span class="inspector-sub">${activeNodes.size} nodos conectados</span>
         </div>
         <h3>${esc(sel.label)}</h3>
         <p>${esc(sel.summary)}</p>
@@ -1475,8 +1479,8 @@
           </li>`).join("")}
         </ul>
         <div style="margin-top:auto; display:flex; flex-direction:column; gap:0.5rem">
-          <button type="button" class="btn btn-cyan btn-sm" id="nnPrimaryAct">${esc(sel.targetAction.label)}</button>
-          ${sel.secondaryAction ? `<button type="button" class="btn btn-ghost-dark btn-sm" id="nnSecondaryAct">${esc(sel.secondaryAction.label)}</button>` : ""}
+          <button type="button" class="btn btn-azul btn-sm" id="nnPrimaryAct">${esc(sel.targetAction.label)}</button>
+          ${sel.secondaryAction ? `<button type="button" class="btn btn-ghost-light btn-sm" id="nnSecondaryAct">${esc(sel.secondaryAction.label)}</button>` : ""}
         </div>
       `;
 
@@ -1709,10 +1713,10 @@
       renderDocs();
     }
 
-    // Switcher Proyectos / Biblioteca PDF / Explorador SVG
+    // Switcher Proyectos / Biblioteca PDF / Visualizador de proyectos
     const setProjectsViewTab = (mode) => {
       document.querySelectorAll("[data-projview-tab]").forEach((b) => {
-        b.setAttribute("aria-pressed", String(b.dataset.projviewTab === mode));
+        b.setAttribute("aria-selected", String(b.dataset.projviewTab === mode));
       });
       if (catalogPanel) catalogPanel.hidden = mode !== "catalog";
       if (docsPanel) docsPanel.hidden = mode !== "documents";
@@ -2253,26 +2257,27 @@
     const years = showcase.years || [];
     const latestYear = showcase.latestYear || years[0] || 2026;
 
-    // 1. Bloque en portada: "Informes destacados <año>"
+    // 1. Bloque en portada: "Informes <año>"
     const homeTitle = document.getElementById("homeFeaturedReportsTitle");
     const homeSub = document.getElementById("homeFeaturedReportsSubtitle");
     const homeYears = document.getElementById("homeFeaturedYearLinks");
     const homeGrid = document.getElementById("homeFeaturedReportsGrid");
 
     if (homeTitle) {
-      homeTitle.textContent = `Informes destacados ${latestYear}`;
+      homeTitle.textContent = `Informes ${latestYear}`;
     }
     if (homeSub) {
       const latestStats = showcase.statsByYear?.[String(latestYear)] || {};
-      homeSub.innerHTML = `Selección de informes PDF acelerados con IA de <strong>${esc(latestYear)}</strong> (${esc(latestStats.aiCount || showcase.latestAiTotal)} publicaciones en 6 temáticas), organizada por año para preservar el historial anual del CIOdD.`;
+      const totalLatest = latestStats.total || allReports.filter((r) => r.year === latestYear).length;
+      homeSub.innerHTML = `Selección de informes PDF de <strong>${esc(latestYear)}</strong> (${esc(totalLatest)} publicaciones en 6 temáticas; ${esc(latestStats.aiCount || showcase.latestAiTotal)} aceleradas con IA), organizados por año y temática.`;
     }
     if (homeYears) {
       homeYears.innerHTML = [
         ...years.map((y) => {
           const cnt = showcase.statsByYear?.[String(y)]?.total || 0;
-          return `<button type="button" class="pill-btn" data-home-year="${esc(y)}" aria-pressed="${y === latestYear ? "true" : "false"}">${esc(y)} (${esc(cnt)})</button>`;
+          return `<button type="button" class="pill-btn year-jump-pill" data-home-year="${esc(y)}">${esc(y)} (${esc(cnt)}) →</button>`;
         }),
-        `<button type="button" class="pill-btn" data-home-year="all" aria-pressed="false">Todos (${esc(allReports.length)})</button>`
+        `<button type="button" class="pill-btn year-jump-pill" data-home-year="all">Todos (${esc(allReports.length)}) →</button>`
       ].join("");
 
       homeYears.querySelectorAll("[data-home-year]").forEach((btn) => {
@@ -2290,12 +2295,12 @@
       bindReportCardTriggers(homeGrid);
     }
 
-    // 2. Vista dedicada: Informes por Año y Vitrina Temática
+    // 2. Vista dedicada: Informes por Año y Temática
     const yearTabsEl = document.getElementById("reportsYearTabs");
     const kpiEl = document.getElementById("reportsYearKpis");
     const methodBody = document.getElementById("reportsMethodologyBody");
     const themeRail = document.getElementById("reportsThemeRail");
-    const resetThemeBtn = document.getElementById("reportsResetThemeBtn");
+    const activeThemeSummary = document.getElementById("reportsActiveThemeSummary");
     const searchInput = document.getElementById("reportsSearchInput");
     const typeSelect = document.getElementById("reportsTypeFilter");
     const aiOnlyToggle = document.getElementById("reportsAiOnlyToggle");
@@ -2386,29 +2391,56 @@
       inYear.forEach((r) => {
         counts[r.theme] = (counts[r.theme] || 0) + 1;
       });
-      if (resetThemeBtn) resetThemeBtn.hidden = state.theme === "all";
 
-      themeRail.innerHTML = themes
+      const allTab = `
+        <button type="button" class="theme-menu-item" role="tab" data-theme-tile="all" aria-selected="${state.theme === "all" ? "true" : "false"}">
+          <span class="theme-menu-dot" style="background:var(--ucr-azul)" aria-hidden="true"></span>
+          <span class="theme-menu-name">Todas las temáticas</span>
+          <span class="theme-menu-count">${esc(inYear.length)}</span>
+        </button>
+      `;
+
+      const themeTabs = themes
         .map((t) => {
           const cnt = counts[t.id] || 0;
           const active = state.theme === t.id;
           return `
-            <button type="button" class="theme-tile" style="--theme-accent:${esc(t.accent)}; --theme-soft:${esc(t.accentSoft)}" data-theme-tile="${esc(t.id)}" aria-pressed="${active ? "true" : "false"}">
-              <div class="theme-tile-head">
-                <span class="theme-tile-icon" aria-hidden="true">${esc(t.icon)}</span>
-                <span class="theme-tile-count">${esc(cnt)} ${cnt === 1 ? "informe" : "informes"}</span>
-              </div>
-              <strong>${esc(t.name)}</strong>
-              <span class="theme-tile-desc">${esc(t.description)}</span>
+            <button type="button" class="theme-menu-item" role="tab" style="--theme-accent:${esc(t.accent)}; --theme-soft:${esc(t.accentSoft)}" data-theme-tile="${esc(t.id)}" aria-selected="${active ? "true" : "false"}">
+              <span class="theme-menu-icon" aria-hidden="true">${esc(t.icon)}</span>
+              <span class="theme-menu-name">${esc(t.short)}</span>
+              <span class="theme-menu-count">${esc(cnt)}</span>
             </button>
           `;
         })
         .join("");
 
+      themeRail.innerHTML = allTab + themeTabs;
+
+      if (activeThemeSummary) {
+        if (state.theme !== "all") {
+          const cur = themeMap[state.theme];
+          if (cur) {
+            activeThemeSummary.hidden = false;
+            activeThemeSummary.style.setProperty("--theme-accent", cur.accent);
+            activeThemeSummary.innerHTML = `
+              <span><strong>${esc(cur.icon)} ${esc(cur.name)}:</strong> ${esc(cur.description)}</span>
+              <button type="button" class="link-btn" id="inlineResetThemeBtn">Ver todas</button>
+            `;
+            document.getElementById("inlineResetThemeBtn")?.addEventListener("click", () => {
+              state.theme = "all";
+              renderAll();
+            });
+          }
+        } else {
+          activeThemeSummary.hidden = true;
+          activeThemeSummary.innerHTML = "";
+        }
+      }
+
       themeRail.querySelectorAll("[data-theme-tile]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.themeTile;
-          state.theme = state.theme === id ? "all" : id;
+          state.theme = id === "all" ? "all" : state.theme === id ? "all" : id;
           renderAll();
         });
       });
@@ -2436,13 +2468,13 @@
         return;
       }
 
-      if (state.mode === "catalogo") {
+      if (state.mode === "catalogo" || state.theme !== "all") {
         contentEl.innerHTML = `<div class="reports-grid">${list.map((r) => renderReportCardHtml(r, themeMap)).join("")}</div>`;
         bindReportCardTriggers(contentEl);
         return;
       }
 
-      // Modo Vitrina por Temática (estanterías ordenadas)
+      // Modo Agrupado por Temática (cuando se muestran todas las temáticas)
       const shelvesHtml = themes
         .map((t) => {
           const inTheme = list.filter((r) => r.theme === t.id);
@@ -2490,16 +2522,12 @@
       btn.addEventListener("click", () => {
         state.mode = btn.dataset.repviewMode;
         document.querySelectorAll("[data-repview-mode]").forEach((b) => {
-          b.setAttribute("aria-pressed", String(b.dataset.repviewMode === state.mode));
+          b.setAttribute("aria-selected", String(b.dataset.repviewMode === state.mode));
         });
         renderContent();
       });
     });
 
-    resetThemeBtn?.addEventListener("click", () => {
-      state.theme = "all";
-      renderAll();
-    });
     clearBtn?.addEventListener("click", resetFilters);
     searchInput?.addEventListener("input", () => {
       state.query = searchInput.value;
@@ -2547,10 +2575,11 @@
     const cmdList = document.getElementById("cmdResults");
     if (cmdInput && cmdList) {
       const shortcuts = [
-        { tag: "Inicio", title: "Buscador inteligente IA · Mapa real de Costa Rica", url: "#inicio" },
-        { tag: `Informes ${DATA.meta.latestReportsYear || 2026}`, title: `Vitrina de informes por año y temática (${DATA.meta.latestAiReportsTotal || 41} acelerados con IA)`, url: "#informes" },
-        { tag: "Proyectos", title: `Proyectos interactivos (${DATA.meta.catalogTotal}) y Biblioteca PDF (${DATA.meta.documentsTotal})`, url: "#proyectos" },
-        { tag: "Observatorios", title: "Red Neuronal de Observatorios y Proyectos por Temas", url: "#observatorios" },
+        { tag: "Inicio", title: "Buscador del portal · Mapa de Costa Rica", url: "#inicio" },
+        { tag: `Informes ${DATA.meta.latestReportsYear || 2026}`, title: `Informes por año y temática (${DATA.reportsShowcase?.statsByYear?.[String(DATA.meta.latestReportsYear || 2026)]?.total || 43} informes en ${DATA.meta.latestReportsYear || 2026})`, url: "#informes" },
+        { tag: "Proyectos", title: `Explorador de proyectos (${DATA.meta.catalogTotal}) y Biblioteca PDF (${DATA.meta.documentsTotal})`, url: "#proyectos" },
+        { tag: "Visualizador", title: "Visualizador de proyectos (Mapa radial, Flujo y Cronograma)", url: "#investigacion-viva" },
+        { tag: "Observatorios", title: "Red de Observatorios y Proyectos por Temas", url: "#observatorios" },
         { tag: "Datos 60s", title: "Datos en 60 segundos: resultados accesibles", url: "#datos-60s" },
         { tag: "Blog", title: `Blog y Sala de Prensa (${DATA.meta.blogTotal} notas)`, url: "#blog" },
         { tag: "Nosotros", title: "Estructura del Observatorio, Investigadores(as), Valores y Alianzas", url: "#nosotros" },

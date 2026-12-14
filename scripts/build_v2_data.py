@@ -640,7 +640,7 @@ neural_layers = [
                 "projects": ["C4522", "C6196", "C6779", "ED-3698"],
                 "summary": "Plataforma abierta de inteligencia artificial responsable, calidad de datos y formación docente universitaria.",
                 "targetAction": {"label": "Abrir Plataforma Ethical AI ↗", "url": "https://ethicalai.ucr.ac.cr/"},
-                "secondaryAction": {"label": "Ir al eje en Constelación SVG ↑", "clusterJump": "ia-datos"}
+                "secondaryAction": {"label": "Ver eje en Visualizador de proyectos →", "clusterJump": "ia-datos"}
             },
             {
                 "id": "in-env",
@@ -649,8 +649,8 @@ neural_layers = [
                 "cluster": "salud-envejecimiento",
                 "projects": ["C7018", "C6723", "C6319"],
                 "summary": "Seguimiento interdisciplinario de personas adultas mayores, gasto municipal y vigilancia en salud pública.",
-                "targetAction": {"label": "Ver colección ObEn en Blog ↓", "url": "#blog-ciodd"},
-                "secondaryAction": {"label": "Ir al eje en Constelación SVG ↑", "clusterJump": "salud-envejecimiento"}
+                "targetAction": {"label": "Ver colección ObEn en Blog →", "url": "#blog-ciodd"},
+                "secondaryAction": {"label": "Ver eje en Visualizador de proyectos →", "clusterJump": "salud-envejecimiento"}
             },
             {
                 "id": "in-terr",
@@ -659,8 +659,8 @@ neural_layers = [
                 "cluster": "territorio-ambiente",
                 "projects": ["C6125", "C6124", "C5257", "TC-771", "C3721"],
                 "summary": "Métricas ambientales cantonales, gestión hídrica (Red GUIAS) y planificación urbana sostenible hacia 2050.",
-                "targetAction": {"label": "Explorar eje Territorio 2050 ↑", "clusterJump": "territorio-ambiente"},
-                "secondaryAction": {"label": "Ver Flujo de Impacto ↑", "vizJump": "sankey"}
+                "targetAction": {"label": "Explorar eje Territorio 2050 →", "clusterJump": "territorio-ambiente"},
+                "secondaryAction": {"label": "Ver Flujo de impacto →", "vizJump": "sankey"}
             },
             {
                 "id": "in-omovi",
@@ -669,8 +669,8 @@ neural_layers = [
                 "cluster": "economia-movilidad",
                 "projects": ["C4746", "C5140", "C7029", "ED-3661"],
                 "summary": "Hoja de ruta del Observatorio de Movilidad, costo de siniestralidad vial, regla fiscal e inclusión financiera.",
-                "targetAction": {"label": "Explorar eje Economía y Movilidad ↑", "clusterJump": "economia-movilidad"},
-                "secondaryAction": {"label": "Ver cronograma 2024–2027 ↑", "vizJump": "timeline"}
+                "targetAction": {"label": "Explorar eje Economía y Movilidad →", "clusterJump": "economia-movilidad"},
+                "secondaryAction": {"label": "Ver cronograma 2024–2027 →", "vizJump": "timeline"}
             }
         ]
     },
@@ -686,7 +686,7 @@ neural_layers = [
                 "cluster": "ia-datos",
                 "projects": ["C4522", "C6196", "C6779", "C6744", "ED-3698"],
                 "summary": "Estructura temática centrada en ética algorítmica, calidad de datos públicos, TIC en hogares y congreso RIDIT 2026.",
-                "targetAction": {"label": "Abrir estructura en Constelación ↑", "clusterJump": "ia-datos"},
+                "targetAction": {"label": "Abrir en Visualizador de proyectos →", "clusterJump": "ia-datos"},
                 "secondaryAction": {"label": "Abrir ficha C4522 →", "projectModal": "C4522"}
             },
             {
@@ -696,7 +696,7 @@ neural_layers = [
                 "cluster": "salud-envejecimiento",
                 "projects": ["C6723", "C6319", "C7018"],
                 "summary": "Alertas tempranas epidemiológicas, análisis de coyuntura para política pública e inversión municipal en envejecimiento.",
-                "targetAction": {"label": "Ver Historia de Salud en 60s ↑", "url": "#datos-60s"},
+                "targetAction": {"label": "Ver Historia de Salud en 60s →", "url": "#datos-60s"},
                 "secondaryAction": {"label": "Abrir ficha C6723 →", "projectModal": "C6723"}
             },
             {
@@ -706,7 +706,7 @@ neural_layers = [
                 "cluster": "territorio-ambiente",
                 "projects": ["C6125", "C6124", "C5257", "TC-771", "C3721"],
                 "summary": "Desempeño ambiental municipal, gasto verde, recurso hídrico y trabajo comunal ODS 2030.",
-                "targetAction": {"label": "Abrir estructura Territorio ↑", "clusterJump": "territorio-ambiente"},
+                "targetAction": {"label": "Explorar proyectos de Territorio →", "clusterJump": "territorio-ambiente"},
                 "secondaryAction": {"label": "Abrir ficha C6125 →", "projectModal": "C6125"}
             },
             {
@@ -716,7 +716,7 @@ neural_layers = [
                 "cluster": "juventudes-gobernanza",
                 "projects": ["C6120", "C7017", "C4101", "C4102"],
                 "summary": "22 años de participación electoral juvenil, arquitectura de política social local y agenda MiPyME.",
-                "targetAction": {"label": "Abrir estructura Juventudes ↑", "clusterJump": "juventudes-gobernanza"},
+                "targetAction": {"label": "Explorar proyectos de Juventudes →", "clusterJump": "juventudes-gobernanza"},
                 "secondaryAction": {"label": "Leer artículo en Kérwá ↗", "url": "https://hdl.handle.net/10669/104394"}
             },
             {
@@ -726,7 +726,7 @@ neural_layers = [
                 "cluster": "economia-movilidad",
                 "projects": ["C7029", "C4746", "C5140", "ED-3661"],
                 "summary": "Impacto de la regla fiscal 2020–2026, seguridad vial, OMOVI-UCR y empresariedad femenina.",
-                "targetAction": {"label": "Abrir estructura Economía ↑", "clusterJump": "economia-movilidad"},
+                "targetAction": {"label": "Explorar proyectos de Economía →", "clusterJump": "economia-movilidad"},
                 "secondaryAction": {"label": "Abrir ficha C7029 →", "projectModal": "C7029"}
             }
         ]
@@ -754,7 +754,7 @@ neural_layers = [
                 "projects": ["C6723", "C6319"],
                 "summary": "Policy Brief epidemiológico 2019–2026 con prioridades de vigilancia en menores de 5 años y 75+.",
                 "targetAction": {"label": "Abrir ficha completa C6723 →", "projectModal": "C6723"},
-                "secondaryAction": {"label": "Ver gráfico interactivo ↑", "url": "#datos-60s"}
+                "secondaryAction": {"label": "Ver gráfico interactivo →", "url": "#datos-60s"}
             },
             {
                 "id": "h2-c6125",
@@ -764,7 +764,7 @@ neural_layers = [
                 "projects": ["C6125", "C5257", "C6124"],
                 "summary": "Evaluación ambiental municipal, inversión verde y planificación territorial sostenible hacia 2050.",
                 "targetAction": {"label": "Abrir ficha completa C6125 →", "projectModal": "C6125"},
-                "secondaryAction": {"label": "Ver eje en Constelación ↑", "clusterJump": "territorio-ambiente"}
+                "secondaryAction": {"label": "Ver eje en Visualizador de proyectos →", "clusterJump": "territorio-ambiente"}
             },
             {
                 "id": "h2-c6120",
@@ -801,7 +801,7 @@ neural_layers = [
                 "projects": ["C4522", "ED-3698", "C6196"],
                 "summary": "Herramientas digitales abiertas y guías aplicables en aulas y gestión universitaria.",
                 "targetAction": {"label": "Ir a Plataforma Ethical AI ↗", "url": "https://ethicalai.ucr.ac.cr/"},
-                "secondaryAction": {"label": "Explorar flujo Sankey ↑", "vizJump": "sankey"}
+                "secondaryAction": {"label": "Ver Flujo de impacto →", "vizJump": "sankey"}
             },
             {
                 "id": "out-pb",
@@ -810,7 +810,7 @@ neural_layers = [
                 "cluster": "salud-envejecimiento",
                 "projects": ["C6723", "C6319", "C7018", "C7029"],
                 "summary": "Síntesis visuales y recomendaciones técnicas directas para ministerios, municipalidades y rectoría.",
-                "targetAction": {"label": "Ir a Datos en 60 segundos ↑", "url": "#datos-60s"},
+                "targetAction": {"label": "Ir a Datos en 60 segundos →", "url": "#datos-60s"},
                 "secondaryAction": {"label": "Abrir ficha C6723 →", "projectModal": "C6723"}
             },
             {
@@ -826,11 +826,11 @@ neural_layers = [
             {
                 "id": "out-nodo",
                 "label": "Nodo Comunicación VI",
-                "sub": "Estrategia 2027 · UCR",
+                "sub": "Vicerrectoría de Investigación · UCR",
                 "cluster": "territorio-ambiente",
                 "projects": ["TC-771", "ED-3661", "C6744", "C3721"],
-                "summary": "Articulación con el Nodo de Comunicación de la Vicerrectoría de Investigación (Plan 2027) para divulgación interactiva y accesible.",
-                "targetAction": {"label": "Ver canales y redes ↓", "url": "#comunidad-redes"},
+                "summary": "Articulación con el Nodo de Comunicación de la Vicerrectoría de Investigación para la divulgación interactiva y accesible de resultados.",
+                "targetAction": {"label": "Ver canales y redes →", "url": "#comunidad-redes"},
                 "secondaryAction": {"label": "Conocer El Centro y Gobernanza", "dialog": "centerDialog"}
             }
         ]

@@ -25,22 +25,22 @@
       <div class="ribbon-right">
         <a class="ribbon-hide-mobile" href="https://www.kerwa.ucr.ac.cr/" target="_blank" rel="noopener noreferrer" title="Abrir Repositorio Institucional Kérwá UCR">Kérwá</a>
         <button type="button" class="ribbon-link-btn ribbon-hide-mobile" data-open-dialog="accessibilityDialog" title="Consultar la Declaración de Accesibilidad (CI-ACP-L01)">Declaración de accesibilidad</button>
-        <button type="button" id="a11yToggle" class="a11y-toggle-btn" aria-expanded="false" aria-controls="a11yBar" title="Abrir barra de controles nativos de accesibilidad">
-          <span aria-hidden="true">♿</span> Accesibilidad (CI-ACP-L01)
+        <button type="button" id="a11yToggle" class="a11y-toggle-btn" aria-expanded="false" aria-controls="a11yBar" title="Abrir opciones de accesibilidad">
+          <span aria-hidden="true">♿</span> Accesibilidad
         </button>
       </div>
     </div>
   </div>
 
   <!-- Barra desplegable de Accesibilidad Nativa WCAG 2.2 AA -->
-  <div id="a11yBar" class="a11y-bar" role="region" aria-label="Controles nativos de accesibilidad" hidden>
+  <div id="a11yBar" class="a11y-bar" role="region" aria-label="Opciones de accesibilidad" hidden>
     <div class="container a11y-bar-inner">
-      <strong>Controles nativos de accesibilidad (CI-ACP-L01 · sin plugins externos):</strong>
+      <strong>Opciones de accesibilidad:</strong>
       <div class="a11y-controls">
         <button type="button" id="btnFontDec" class="a11y-chip" aria-label="Disminuir tamaño de texto">A−</button>
         <button type="button" id="btnFontReset" class="a11y-chip" aria-label="Restablecer tamaño de texto">A</button>
         <button type="button" id="btnFontInc" class="a11y-chip" aria-label="Aumentar tamaño de texto">A+</button>
-        <button type="button" id="btnLightMode" class="a11y-chip" aria-pressed="false">Todo en modo claro</button>
+        <button type="button" id="btnDarkMode" class="a11y-chip" aria-pressed="false">Modo oscuro</button>
         <button type="button" id="btnHighContrast" class="a11y-chip" aria-pressed="false">Alto contraste</button>
         <button type="button" id="btnReduceMotion" class="a11y-chip" aria-pressed="false">Pausar animaciones</button>
         <button type="button" id="btnUnderlineLinks" class="a11y-chip" aria-pressed="false">Subrayar enlaces</button>
@@ -48,7 +48,7 @@
     </div>
   </div>
 
-  <!-- 2. Encabezado principal (Obsidiana neutra estilo OpenAI / NASA) -->
+  <!-- 2. Encabezado principal institucional (Azul 1 UCR #204C6F · Estándar CI-C-11-2016) -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="#inicio" data-nav-view="inicio" aria-label="Centro de Investigación Observatorio del Desarrollo de la Universidad de Costa Rica — Inicio" title="Ir al inicio del portal CIOdD-UCR">
@@ -76,62 +76,61 @@
   </header>
 
   <main id="contenido" tabindex="-1">
-    <!-- ==================== VISTA 1: INICIO (HERO + BUSCADOR IA + MAPA + ACCESOS) ==================== -->
+    <!-- ==================== VISTA 1: INICIO (HERO EDITORIAL CLARO + BUSCADOR + MAPA + ACCESOS) ==================== -->
     <div class="page-view is-active" data-view="inicio">
-    <!-- BLOQUE 1 (OSCURO OBSIDIANA UCR): HERO + BUSCADOR IA + MAPA REAL VECTORIAL DE COSTA RICA -->
+    <!-- BLOQUE 1 (EDITORIAL CLARO UCR): HERO + BUSCADOR + MAPA REAL VECTORIAL DE COSTA RICA -->
     <section class="hero" id="copiloto-ia" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div>
-          <span class="live-pill"><span class="pulse-dot" aria-hidden="true"></span> Vicerrectoría de Investigación · Estrategia 2027 · Datos Abiertos e IA</span>
           <h1 id="hero-title">
             Centro de Investigación <span class="accent-text">Observatorio del Desarrollo</span>
             <span class="hero-ucr-sub">de la Universidad de Costa Rica</span>
           </h1>
           <p class="hero-sub">
-            Investigación activa (2024–2027), resultados accesibles, visualización geoespacial y herramientas de inteligencia artificial para orientar decisiones sobre el desarrollo integral de Costa Rica.
+            Investigación activa (2024–2027), informes de acceso abierto, análisis territorial y evidencia científica para orientar decisiones sobre el desarrollo integral de Costa Rica.
           </p>
 
-          <!-- Buscador / Copiloto IA -->
-          <div class="ai-box" role="search" aria-label="Buscador inteligente del Centro de Investigación Observatorio del Desarrollo">
+          <!-- Buscador del portal -->
+          <div class="ai-box" role="search" aria-label="Buscador del Centro de Investigación Observatorio del Desarrollo">
             <form id="aiForm" class="ai-input-row">
-              <label for="aiInput" class="sr-only">Consultá investigaciones activas, resultados o datos del CIOdD</label>
-              <input id="aiInput" type="search" placeholder="Consultá con IA sobre proyectos activos, IA ética, salud o cantones...">
-              <button type="submit" class="btn btn-cyan">Procesar con IA →</button>
+              <label for="aiInput" class="sr-only">Buscá informes, proyectos activos, publicaciones o temas del CIOdD</label>
+              <input id="aiInput" type="search" placeholder="Buscá informes, proyectos activos, temas o cantones...">
+              <button type="submit" class="btn btn-azul">Buscar</button>
             </form>
-            <div class="ai-prompts" aria-label="Consultas rápidas sugeridas">
-              <button type="button" class="prompt-chip" data-ai-prompt="IA ética y brecha digital">✦ IA Ética y Brecha Digital</button>
-              <button type="button" class="prompt-chip" data-ai-prompt="Salud respiratoria y envejecimiento">✦ Salud y Envejecimiento</button>
-              <button type="button" class="prompt-chip" data-ai-prompt="Sostenibilidad cantonal y agua 2050">✦ Cantones y Ambiente 2050</button>
-              <button type="button" class="prompt-chip" data-ai-prompt="Juventudes, elecciones y regla fiscal">✦ Juventudes y Regla Fiscal</button>
+            <div class="ai-prompts" aria-label="Búsquedas rápidas sugeridas">
+              <span class="prompts-label">Temas frecuentes:</span>
+              <button type="button" class="prompt-chip" data-ai-prompt="IA ética y brecha digital">IA Ética y Brecha Digital</button>
+              <button type="button" class="prompt-chip" data-ai-prompt="Salud respiratoria y envejecimiento">Salud y Envejecimiento</button>
+              <button type="button" class="prompt-chip" data-ai-prompt="Sostenibilidad cantonal y agua 2050">Cantones y Ambiente</button>
+              <button type="button" class="prompt-chip" data-ai-prompt="Juventudes, elecciones y regla fiscal">Juventudes y Regla Fiscal</button>
             </div>
             <div id="aiResponse" class="ai-response" role="status" aria-live="polite" hidden></div>
           </div>
         </div>
 
         <!-- DIAGRAMA SVG #1: MAPA REAL VECTORIAL DE COSTA RICA (7 PROVINCIAS DESDE GEOJSON) -->
-        <aside class="map-stage" aria-label="Radar territorial interactivo con el mapa real vectorial de Costa Rica">
+        <aside class="map-stage" aria-label="Mapa territorial interactivo de Costa Rica con los ejes de investigación del CIOdD">
           <div class="map-stage-head">
-            <span>● Mapa Vectorial Real · Costa Rica (7 Provincias)</span>
-            <span>5 Ejes Activos</span>
+            <span>● Mapa de investigación · Costa Rica (7 provincias)</span>
+            <span class="map-stage-pill">5 ejes activos</span>
           </div>
 
           <svg id="crMapSvg" class="cr-map-svg" viewBox="0 0 460 360" role="img" aria-label="Mapa vectorial oficial de las 7 provincias de Costa Rica con nodos interactivos de investigación activa del CIOdD">
             <defs>
               <linearGradient id="crProvFill" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#41ade7" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#005da4" stop-opacity="0.20"/>
+                <stop offset="0%" stop-color="#e3eef6"/>
+                <stop offset="100%" stop-color="#d2e4f1"/>
               </linearGradient>
               <linearGradient id="crProvActive" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#00c0f3" stop-opacity="0.52"/>
-                <stop offset="100%" stop-color="#005da4" stop-opacity="0.38"/>
+                <stop offset="0%" stop-color="#41ade7"/>
+                <stop offset="100%" stop-color="#204c6f"/>
               </linearGradient>
-              <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              <filter id="glowCyan" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#204c6f" flood-opacity="0.22"/>
               </filter>
             </defs>
             <!-- Grilla sutil de coordenadas -->
-            <g stroke="rgba(166,200,223,0.12)" stroke-width="1">
+            <g class="map-grid-lines" stroke="rgba(32,76,111,0.08)" stroke-width="1">
               <line x1="20" y1="70" x2="440" y2="70"/>
               <line x1="20" y1="145" x2="440" y2="145"/>
               <line x1="20" y1="220" x2="440" y2="220"/>
@@ -149,15 +148,15 @@
     </section>
 
     <!-- BLOQUE 2 (BLANCO PURO — RESPIRO EDITORIAL): GESTIÓN DE ACCESOS RÁPIDOS -->
-    <nav class="quick-dock" aria-label="Gestión de accesos rápidos">
+    <nav class="quick-dock" aria-label="Accesos rápidos del portal">
       <div class="container quick-grid">
         <a class="quick-item quick-item-highlight" href="#informes">
           <strong>✦ Informes 2026 (PDF)</strong>
-          <span>41 informes acelerados con IA · 6 temáticas</span>
+          <span>43 informes · 6 temáticas</span>
         </a>
         <a class="quick-item" href="#proyectos">
-          <strong>◉ Proyectos y Documentos</strong>
-          <span>151 proyectos · 32 PDFs históricos</span>
+          <strong>◉ Explorador de proyectos</strong>
+          <span>151 proyectos · 32 PDFs</span>
         </a>
         <a class="quick-item" href="#blog">
           <strong>📰 Blog y Publicaciones</strong>
@@ -165,11 +164,11 @@
         </a>
         <a class="quick-item" href="#nosotros">
           <strong>◈ Nosotros y Equipo</strong>
-          <span>Dirección, investigadores y alianzas</span>
+          <span>Dirección, equipo y alianzas</span>
         </a>
         <a class="quick-item" href="#investigacion-viva" data-jump-viz="constellation">
-          <strong>⬡ Explorador SVG</strong>
-          <span>Constelación, Sankey y Línea de Tiempo</span>
+          <strong>⬡ Visualizador de proyectos</strong>
+          <span>Mapa radial, flujo y cronograma</span>
         </a>
         <button type="button" class="quick-item" data-open-dialog="historicalDialog">
           <strong>⧗ Archivo SIGPRO (153)</strong>
@@ -178,23 +177,23 @@
       </div>
     </nav>
 
-    <!-- BLOQUE 2B (ARENA EDITORIAL): VITRINA DE INFORMES DESTACADOS DEL AÑO -->
+    <!-- BLOQUE 2B (PAPEL CÁLIDO EDITORIAL): INFORMES DEL AÑO -->
     <section class="section section-stone home-featured-reports" id="informes-destacados" aria-labelledby="homeFeaturedReportsTitle">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Producción anual acelerada con IA · Acceso abierto en PDF</p>
-            <h2 id="homeFeaturedReportsTitle">Informes destacados 2026</h2>
-            <p id="homeFeaturedReportsSubtitle">Selección prioritaria de informes técnicos, boletines y análisis acelerados con IA organizados por año y por las 6 temáticas del CIOdD.</p>
+            <p class="eyebrow">Producción anual · Acceso abierto en PDF</p>
+            <h2 id="homeFeaturedReportsTitle">Informes 2026</h2>
+            <p id="homeFeaturedReportsSubtitle">Selección de informes técnicos, boletines y análisis organizados por año y en 6 áreas temáticas del CIOdD.</p>
           </div>
           <div class="home-featured-actions">
-            <a class="btn btn-azul btn-sm" href="#informes">Explorar toda la vitrina →</a>
+            <a class="btn btn-azul btn-sm" href="#informes">Explorar informes →</a>
           </div>
         </div>
 
         <div class="home-year-strip">
-          <span class="muted-note">Ir directo por año:</span>
-          <div id="homeFeaturedYearLinks" class="pill-bar light-pills" style="margin:0" aria-label="Saltar a informes por año"></div>
+          <span class="muted-note">Abrir archivo por año:</span>
+          <div id="homeFeaturedYearLinks" class="pill-bar light-pills" style="margin:0" aria-label="Ir a los informes por año"></div>
         </div>
 
         <div id="homeFeaturedReportsGrid" class="reports-grid reports-grid-featured"></div>
@@ -202,19 +201,19 @@
     </section>
     </div>
 
-    <!-- ==================== VISTA 1B: INFORMES POR AÑO Y VITRINA TEMÁTICA ==================== -->
+    <!-- ==================== VISTA 1B: INFORMES POR AÑO Y TEMÁTICA ==================== -->
     <div class="page-view" data-view="informes" hidden>
     <section class="section section-white-clean" id="informes-anuales" aria-labelledby="reports-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Producción Científica por Año · Acelerados con IA · Acceso Abierto en PDF</p>
-            <h1 id="reports-title" class="view-title">Vitrina de informes por año y temática</h1>
-            <p>Archivo anual del CIOdD diseñado para consultar, filtrar y descargar en PDF etiquetado nuestros informes acelerados con IA y publicaciones históricas en <strong>6 temáticas estratégicas</strong>.</p>
+            <p class="eyebrow">Producción Científica por Año · Acceso Abierto en PDF</p>
+            <h1 id="reports-title" class="view-title">Informes por año y temática</h1>
+            <p>Consultá, filtrá y descargá en PDF accesible los informes y publicaciones del CIOdD organizados en <strong>6 temáticas</strong>.</p>
           </div>
-          <div class="pill-bar light-pills" style="margin:0" role="tablist" aria-label="Cambiar modo de presentación de informes">
-            <button type="button" class="pill-btn" data-repview-mode="vitrina" aria-pressed="true">◉ Vitrina temática</button>
-            <button type="button" class="pill-btn" data-repview-mode="catalogo" aria-pressed="false">☰ Explorador completo</button>
+          <div class="segmented-control" role="tablist" aria-label="Modo de visualización de informes">
+            <button type="button" class="seg-btn" role="tab" data-repview-mode="vitrina" aria-selected="true">◉ Agrupados por temática</button>
+            <button type="button" class="seg-btn" role="tab" data-repview-mode="catalogo" aria-selected="false">☰ Listado completo</button>
           </div>
         </div>
 
@@ -229,14 +228,15 @@
           <p id="reportsMethodologyBody"></p>
         </details>
 
-        <!-- Riel interactivo de 6 temáticas -->
-        <div class="reports-themes-wrap">
-          <div class="subhead-row">
-            <h2>Explorar por temática (6 áreas)</h2>
-            <button type="button" id="reportsResetThemeBtn" class="link-btn" hidden>Ver las 6 temáticas</button>
+        <!-- Menú interactivo de Temáticas -->
+        <nav class="reports-themes-nav" aria-label="Menú de filtro por temática">
+          <div class="themes-nav-header">
+            <span class="themes-nav-label">Temáticas:</span>
+            <span class="themes-nav-hint">Seleccioná un área para filtrar los informes</span>
           </div>
-          <div id="reportsThemeRail" class="theme-showcase-grid" role="group" aria-label="Filtrar informes por temática"></div>
-        </div>
+          <div id="reportsThemeRail" class="themes-menu-bar" role="tablist" aria-label="Filtrar informes por temática"></div>
+          <p id="reportsActiveThemeSummary" class="theme-active-summary" aria-live="polite" hidden></p>
+        </nav>
 
         <!-- Filtros combinables -->
         <div class="filter-panel">
@@ -254,30 +254,30 @@
           </div>
           <div class="filter-row filter-row-between">
             <span id="reportsCount" class="filter-status" role="status" aria-live="polite"></span>
-            <span class="muted-note">Todos los informes se abren en formato PDF accesible con vista previa de gráficos y cita APA 7.</span>
+            <span class="muted-note">Todos los informes se abren en PDF con vista previa de gráficos y cita APA 7.</span>
           </div>
         </div>
 
-        <!-- Vitrina por temática o Explorador completo -->
+        <!-- Contenido de informes (agrupado por temática o listado completo) -->
         <div id="reportsShowcaseContent" aria-live="polite"></div>
       </div>
     </section>
     </div>
 
-    <!-- ==================== VISTA 2: PROYECTOS, BIBLIOTECA PDF Y EXPLORADOR SVG ==================== -->
+    <!-- ==================== VISTA 2: PROYECTOS, BIBLIOTECA PDF Y VISUALIZADOR DE PROYECTOS ==================== -->
     <div class="page-view" data-view="proyectos" hidden>
     <section class="section section-white-clean" id="proyectos-documentos" aria-labelledby="proj-docs-title">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">Cartera Activa 2024–2027 · Archivo Institucional · Acceso Abierto</p>
-            <h1 id="proj-docs-title" class="view-title">Proyectos interactivos y biblioteca documental</h1>
-            <p>Buscá entre <strong>151 proyectos</strong> de investigación y acción social con sus <strong>32 informes PDF</strong>, fichas oficiales SIGPRO, repositorio Kérwá, tablero <em>Territorio Vivo</em> y diagramas SVG interactivos.</p>
+            <h1 id="proj-docs-title" class="view-title">Explorador de proyectos y biblioteca documental</h1>
+            <p>Buscá entre <strong>151 proyectos</strong> de investigación y acción social con sus <strong>32 informes PDF</strong>, fichas oficiales SIGPRO, repositorio Kérwá, tablero <em>Territorio Vivo</em> y el visualizador interactivo de proyectos.</p>
           </div>
-          <div class="pill-bar light-pills" style="margin:0" role="tablist" aria-label="Cambiar vista dentro de Proyectos">
-            <button type="button" class="pill-btn" data-projview-tab="catalog" aria-pressed="true">◉ Proyectos (151)</button>
-            <button type="button" class="pill-btn" data-projview-tab="documents" aria-pressed="false">📄 Biblioteca PDF (32)</button>
-            <button type="button" class="pill-btn" data-projview-tab="svg" aria-pressed="false">✦ Explorador SVG</button>
+          <div class="segmented-control" role="tablist" aria-label="Cambiar vista dentro de Proyectos">
+            <button type="button" class="seg-btn" role="tab" data-projview-tab="catalog" aria-selected="true">◉ Proyectos (151)</button>
+            <button type="button" class="seg-btn" role="tab" data-projview-tab="documents" aria-selected="false">📄 Biblioteca PDF (32)</button>
+            <button type="button" class="seg-btn" role="tab" data-projview-tab="svg" aria-selected="false">⬡ Visualizador de proyectos</button>
           </div>
         </div>
 
@@ -305,7 +305,7 @@
               </label>
             </div>
             <div class="filter-row filter-row-between">
-              <div id="projClusterPills" class="pill-bar light-pills" style="margin:0" role="group" aria-label="Filtrar proyectos por eje estratégico"></div>
+              <div id="projClusterPills" class="pill-bar light-pills" style="margin:0" role="group" aria-label="Filtrar proyectos por eje de investigación"></div>
               <span id="projCatalogCount" class="filter-status" role="status" aria-live="polite"></span>
             </div>
           </div>
@@ -324,7 +324,7 @@
               <h2>Territorio Vivo · Tablero Power BI del CIOdD</h2>
               <p>Consultá datos de tu cantón, región o distrito en más de <strong>80 temas</strong> y <strong>250 indicadores</strong> territoriales abiertos.</p>
             </div>
-            <a class="btn btn-cyan btn-sm" href="https://app.powerbi.com/view?r=eyJrIjoiNGQyOTk0Y2ItMTdhMS00NTY5LTg3YWMtNDViODFhNzY3NDcwIiwidCI6ImFkNjNmZDZmLWE4OTctNDljZS1hZWU5LTRmYzYxNzY1NjY4YSJ9&pageName=ReportSectiond2475ec0d1d52c555a38" target="_blank" rel="noopener noreferrer">Abrir Territorio Vivo ↗</a>
+            <a class="btn btn-azul btn-sm" href="https://app.powerbi.com/view?r=eyJrIjoiNGQyOTk0Y2ItMTdhMS00NTY5LTg3YWMtNDViODFhNzY3NDcwIiwidCI6ImFkNjNmZDZmLWE4OTctNDljZS1hZWU5LTRmYzYxNzY1NjY4YSJ9&pageName=ReportSectiond2475ec0d1d52c555a38" target="_blank" rel="noopener noreferrer">Abrir Territorio Vivo ↗</a>
           </div>
 
           <div class="filter-panel">
@@ -339,24 +339,24 @@
           <div id="docsLibraryGrid" class="docs-grid"></div>
         </div>
 
-        <!-- Panel 3: Explorador Visual Multivista SVG (Constelación / Sankey / Línea de Tiempo) -->
-        <div id="svgExplorerPanel" class="svg-explorer-panel section-graphite" hidden>
+        <!-- Panel 3: Visualizador de Proyectos (Mapa radial / Flujo de impacto / Línea de tiempo) -->
+        <div id="svgExplorerPanel" class="svg-explorer-panel viz-surface" hidden>
           <div class="section-head" id="investigacion-viva">
             <div>
-              <p class="eyebrow">Investigación Viva · 2024–2027 · Diagramas SVG Interactivos</p>
-              <h2 id="viva-title" style="margin:0 0 0.4rem; font-size:1.45rem; color:var(--ink-on-dark)">Navegá los proyectos activos y sus resultados en tiempo real</h2>
-              <p style="margin:0; color:var(--ink-on-dark-muted)">Elegí cómo procesar el conocimiento del CIOdD: <strong>Constelación Orbital</strong>, <strong>Flujo de Impacto (Sankey)</strong> o <strong>Línea de Tiempo 2024–2027</strong>.</p>
+              <p class="eyebrow">Visualizador de proyectos · Cartera 2024–2027</p>
+              <h2 id="viva-title" class="viz-panel-title">Explorá los proyectos activos y sus resultados</h2>
+              <p class="viz-panel-sub">Elegí cómo explorar la cartera del CIOdD: <strong>Mapa radial</strong>, <strong>Flujo de impacto</strong> o <strong>Línea de tiempo 2024–2027</strong>.</p>
             </div>
 
-            <div class="viz-switcher" role="tablist" aria-label="Cambiar tipo de diagrama interactivo SVG">
-              <button type="button" class="viz-tab" data-viz-mode="constellation" aria-pressed="true">◉ Constelación Orbital</button>
-              <button type="button" class="viz-tab" data-viz-mode="sankey" aria-pressed="false">⟿ Flujo de Impacto</button>
-              <button type="button" class="viz-tab" data-viz-mode="timeline" aria-pressed="false">◷ Línea de Tiempo</button>
+            <div class="viz-switcher" role="tablist" aria-label="Cambiar vista del visualizador de proyectos">
+              <button type="button" class="viz-tab" role="tab" data-viz-mode="constellation" aria-selected="true">◉ Mapa radial</button>
+              <button type="button" class="viz-tab" role="tab" data-viz-mode="sankey" aria-selected="false">⟿ Flujo de impacto</button>
+              <button type="button" class="viz-tab" role="tab" data-viz-mode="timeline" aria-selected="false">◷ Línea de tiempo</button>
             </div>
           </div>
 
           <div class="viz-toolbar">
-            <div id="clusterFilterBar" class="pill-bar dark-pills" role="group" aria-label="Destacar eje estratégico en el diagrama"></div>
+            <div id="clusterFilterBar" class="pill-bar light-pills" role="group" aria-label="Filtrar eje de investigación en el visualizador"></div>
             <span id="vizLegendHint" class="viz-hint" role="status" aria-live="polite"></span>
           </div>
 
@@ -371,31 +371,31 @@
     </section>
     </div>
 
-    <!-- ==================== VISTA 3: OBSERVATORIOS (RED NEURONAL + DATOS EN 60 SEGUNDOS) ==================== -->
+    <!-- ==================== VISTA 3: OBSERVATORIOS (RED DE OBSERVATORIOS + DATOS EN 60 SEGUNDOS) ==================== -->
     <div class="page-view" data-view="observatorios" hidden>
-    <section class="section section-obsidian" id="observatorios-hub" aria-labelledby="obs-hub-title">
+    <section class="section section-stone" id="observatorios-hub" aria-labelledby="obs-hub-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Arquitectura interactiva de conocimiento · Comunicación pública de la ciencia</p>
-            <h1 id="obs-hub-title" class="view-title" style="color:var(--ink-on-dark)">Observatorios, Red Neuronal y Datos en 60 segundos</h1>
-            <p style="color:var(--ink-on-dark-muted)">Explorá cómo se articulan los observatorios, ejes temáticos y resultados del CIOdD o navegá historias estadísticas accesibles de lectura rápida.</p>
+            <p class="eyebrow">Articulación temática · Comunicación pública de la ciencia</p>
+            <h1 id="obs-hub-title" class="view-title">Observatorios, Red de Conocimiento y Datos en 60 segundos</h1>
+            <p>Explorá cómo se articulan los observatorios, ejes temáticos y resultados del CIOdD o navegá historias estadísticas accesibles de lectura rápida.</p>
           </div>
-          <div class="pill-bar dark-pills" style="margin:0" role="tablist" aria-label="Cambiar entre Red Neuronal y Datos en 60 segundos">
-            <button type="button" class="pill-btn" data-obs-tab="red" aria-pressed="true">◈ Red Neuronal</button>
-            <button type="button" class="pill-btn" data-obs-tab="datos" aria-pressed="false">✦ Datos en 60 segundos</button>
+          <div class="segmented-control" role="tablist" aria-label="Cambiar entre Red de Observatorios y Datos en 60 segundos">
+            <button type="button" class="seg-btn" role="tab" data-obs-tab="red" aria-selected="true">◈ Red de Observatorios</button>
+            <button type="button" class="seg-btn" role="tab" data-obs-tab="datos" aria-selected="false">✦ Datos en 60 segundos</button>
           </div>
         </div>
 
-        <!-- Panel A: Red Neuronal de Observatorios -->
+        <!-- Panel A: Red de Observatorios -->
         <div id="obsNeuralPanel">
           <div class="subhead-row" style="margin-bottom:0.85rem">
-            <h2 id="neural-title" style="margin:0; font-size:1.15rem; color:var(--ink-on-dark)">Observatorios → Temas Clave → Proyectos Activos → Estructuras de Salida</h2>
-            <a class="btn btn-ghost-dark btn-sm" href="https://www.kerwa.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">Explorar Kérwá UCR ↗</a>
+            <h2 id="neural-title" class="obs-subhead-title">Observatorios → Temas Clave → Proyectos Activos → Salidas</h2>
+            <a class="btn btn-ghost-light btn-sm" href="https://www.kerwa.ucr.ac.cr/" target="_blank" rel="noopener noreferrer">Explorar Kérwá UCR ↗</a>
           </div>
           <div class="graph-layout">
             <div class="graph-canvas-wrap">
-              <svg id="neuralSvg" class="knowledge-svg" viewBox="0 0 920 480" role="img" aria-label="Red neuronal interactiva SVG con 4 capas que conectan observatorios, temas, proyectos y estructuras de salida del CIOdD"></svg>
+              <svg id="neuralSvg" class="knowledge-svg" viewBox="0 0 920 480" role="img" aria-label="Mapa interactivo de 4 capas que conecta observatorios, temas, proyectos y salidas del CIOdD"></svg>
             </div>
             <aside id="neuralInspector" class="graph-inspector" aria-live="polite"></aside>
           </div>
@@ -409,10 +409,10 @@
               <h2 id="stories-title" style="margin:0 0 0.35rem; color:var(--ucr-marino)">Datos en 60 segundos: resultados accesibles</h2>
               <p style="margin:0; color:var(--ink-muted)">Transformamos informes y series estadísticas en visualizaciones interactivas claras y dinámicas para acercar el valor público de la investigación a toda la sociedad.</p>
             </div>
-            <div class="pill-bar light-pills" style="margin:0" role="tablist" aria-label="Seleccionar historia visual">
-              <button type="button" class="pill-btn" data-story-tab="salud" aria-pressed="true">Salud Respiratoria</button>
-              <button type="button" class="pill-btn" data-story-tab="cartera" aria-pressed="false">Cartera 2024–2027</button>
-              <button type="button" class="pill-btn" data-story-tab="red" aria-pressed="false">Red UCR</button>
+            <div class="segmented-control" role="tablist" aria-label="Seleccionar historia visual">
+              <button type="button" class="seg-btn" role="tab" data-story-tab="salud" aria-selected="true">Salud Respiratoria</button>
+              <button type="button" class="seg-btn" role="tab" data-story-tab="cartera" aria-selected="false">Cartera 2024–2027</button>
+              <button type="button" class="seg-btn" role="tab" data-story-tab="red" aria-selected="false">Red UCR</button>
             </div>
           </div>
 
@@ -516,10 +516,10 @@
       <div>
         <h2>Secciones del portal</h2>
         <ul>
-          <li><a href="#inicio">Inicio y Buscador IA</a></li>
-          <li><a href="#informes">Informes por año (Vitrina PDF)</a></li>
-          <li><a href="#proyectos">Proyectos interactivos y PDFs</a></li>
-          <li><a href="#observatorios">Observatorios y Red Neuronal</a></li>
+          <li><a href="#inicio">Inicio y Buscador</a></li>
+          <li><a href="#informes">Informes por año (PDF)</a></li>
+          <li><a href="#proyectos">Explorador de proyectos y PDFs</a></li>
+          <li><a href="#observatorios">Observatorios y Red de Conocimiento</a></li>
           <li><a href="#datos-60s">Datos en 60 segundos</a></li>
           <li><a href="#blog">Blog y sala de prensa</a></li>
           <li><a href="#nosotros">Nosotros, equipo y alianzas</a></li>
@@ -553,7 +553,7 @@
     <div class="container footer-bottom">
       <span>© 2026 Universidad de Costa Rica · Centro de Investigación Observatorio del Desarrollo (CIOdD). Licencia CC BY-NC-ND 3.0 CR.</span>
       <div class="footer-bottom-links">
-        <span>Última actualización: 11 de diciembre de 2026</span>
+        <span>Última actualización: 14 de diciembre de 2026</span>
         <button type="button" class="link-btn" data-open-dialog="accessibilityDialog">Declaración de accesibilidad (CI-ACP-L01)</button>
         <button type="button" class="link-btn" data-open-dialog="complianceDialog">Marco normativo y seguridad</button>
       </div>

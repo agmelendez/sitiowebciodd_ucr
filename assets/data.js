@@ -12123,7 +12123,7 @@ window.CIODD_V2 = {
               "url": "https://ethicalai.ucr.ac.cr/"
             },
             "secondaryAction": {
-              "label": "Ir al eje en Constelación SVG ↑",
+              "label": "Ver eje en Visualizador de proyectos →",
               "clusterJump": "ia-datos"
             }
           },
@@ -12139,11 +12139,11 @@ window.CIODD_V2 = {
             ],
             "summary": "Seguimiento interdisciplinario de personas adultas mayores, gasto municipal y vigilancia en salud pública.",
             "targetAction": {
-              "label": "Ver colección ObEn en Blog ↓",
+              "label": "Ver colección ObEn en Blog →",
               "url": "#blog-ciodd"
             },
             "secondaryAction": {
-              "label": "Ir al eje en Constelación SVG ↑",
+              "label": "Ver eje en Visualizador de proyectos →",
               "clusterJump": "salud-envejecimiento"
             }
           },
@@ -12161,11 +12161,11 @@ window.CIODD_V2 = {
             ],
             "summary": "Métricas ambientales cantonales, gestión hídrica (Red GUIAS) y planificación urbana sostenible hacia 2050.",
             "targetAction": {
-              "label": "Explorar eje Territorio 2050 ↑",
+              "label": "Explorar eje Territorio 2050 →",
               "clusterJump": "territorio-ambiente"
             },
             "secondaryAction": {
-              "label": "Ver Flujo de Impacto ↑",
+              "label": "Ver Flujo de impacto →",
               "vizJump": "sankey"
             }
           },
@@ -12182,11 +12182,11 @@ window.CIODD_V2 = {
             ],
             "summary": "Hoja de ruta del Observatorio de Movilidad, costo de siniestralidad vial, regla fiscal e inclusión financiera.",
             "targetAction": {
-              "label": "Explorar eje Economía y Movilidad ↑",
+              "label": "Explorar eje Economía y Movilidad →",
               "clusterJump": "economia-movilidad"
             },
             "secondaryAction": {
-              "label": "Ver cronograma 2024–2027 ↑",
+              "label": "Ver cronograma 2024–2027 →",
               "vizJump": "timeline"
             }
           }
@@ -12211,7 +12211,7 @@ window.CIODD_V2 = {
             ],
             "summary": "Estructura temática centrada en ética algorítmica, calidad de datos públicos, TIC en hogares y congreso RIDIT 2026.",
             "targetAction": {
-              "label": "Abrir estructura en Constelación ↑",
+              "label": "Abrir en Visualizador de proyectos →",
               "clusterJump": "ia-datos"
             },
             "secondaryAction": {
@@ -12231,7 +12231,7 @@ window.CIODD_V2 = {
             ],
             "summary": "Alertas tempranas epidemiológicas, análisis de coyuntura para política pública e inversión municipal en envejecimiento.",
             "targetAction": {
-              "label": "Ver Historia de Salud en 60s ↑",
+              "label": "Ver Historia de Salud en 60s →",
               "url": "#datos-60s"
             },
             "secondaryAction": {
@@ -12253,7 +12253,7 @@ window.CIODD_V2 = {
             ],
             "summary": "Desempeño ambiental municipal, gasto verde, recurso hídrico y trabajo comunal ODS 2030.",
             "targetAction": {
-              "label": "Abrir estructura Territorio ↑",
+              "label": "Explorar proyectos de Territorio →",
               "clusterJump": "territorio-ambiente"
             },
             "secondaryAction": {
@@ -12274,7 +12274,7 @@ window.CIODD_V2 = {
             ],
             "summary": "22 años de participación electoral juvenil, arquitectura de política social local y agenda MiPyME.",
             "targetAction": {
-              "label": "Abrir estructura Juventudes ↑",
+              "label": "Explorar proyectos de Juventudes →",
               "clusterJump": "juventudes-gobernanza"
             },
             "secondaryAction": {
@@ -12295,7 +12295,7 @@ window.CIODD_V2 = {
             ],
             "summary": "Impacto de la regla fiscal 2020–2026, seguridad vial, OMOVI-UCR y empresariedad femenina.",
             "targetAction": {
-              "label": "Abrir estructura Economía ↑",
+              "label": "Explorar proyectos de Economía →",
               "clusterJump": "economia-movilidad"
             },
             "secondaryAction": {
@@ -12344,7 +12344,7 @@ window.CIODD_V2 = {
               "projectModal": "C6723"
             },
             "secondaryAction": {
-              "label": "Ver gráfico interactivo ↑",
+              "label": "Ver gráfico interactivo →",
               "url": "#datos-60s"
             }
           },
@@ -12364,7 +12364,7 @@ window.CIODD_V2 = {
               "projectModal": "C6125"
             },
             "secondaryAction": {
-              "label": "Ver eje en Constelación ↑",
+              "label": "Ver eje en Visualizador de proyectos →",
               "clusterJump": "territorio-ambiente"
             }
           },
@@ -12431,7 +12431,7 @@ window.CIODD_V2 = {
               "url": "https://ethicalai.ucr.ac.cr/"
             },
             "secondaryAction": {
-              "label": "Explorar flujo Sankey ↑",
+              "label": "Ver Flujo de impacto →",
               "vizJump": "sankey"
             }
           },
@@ -12448,7 +12448,7 @@ window.CIODD_V2 = {
             ],
             "summary": "Síntesis visuales y recomendaciones técnicas directas para ministerios, municipalidades y rectoría.",
             "targetAction": {
-              "label": "Ir a Datos en 60 segundos ↑",
+              "label": "Ir a Datos en 60 segundos →",
               "url": "#datos-60s"
             },
             "secondaryAction": {
@@ -12480,7 +12480,7 @@ window.CIODD_V2 = {
           {
             "id": "out-nodo",
             "label": "Nodo Comunicación VI",
-            "sub": "Estrategia 2027 · UCR",
+            "sub": "Vicerrectoría de Investigación · UCR",
             "cluster": "territorio-ambiente",
             "projects": [
               "TC-771",
@@ -12488,9 +12488,9 @@ window.CIODD_V2 = {
               "C6744",
               "C3721"
             ],
-            "summary": "Articulación con el Nodo de Comunicación de la Vicerrectoría de Investigación (Plan 2027) para divulgación interactiva y accesible.",
+            "summary": "Articulación con el Nodo de Comunicación de la Vicerrectoría de Investigación para la divulgación interactiva y accesible de resultados.",
             "targetAction": {
-              "label": "Ver canales y redes ↓",
+              "label": "Ver canales y redes →",
               "url": "#comunidad-redes"
             },
             "secondaryAction": {
