@@ -10252,6 +10252,16 @@
             "photo": "assets/media/equipo/Fotografia-Carlos-Murillo.jpeg"
           },
           {
+            "id": "emiliana-rivera-meza",
+            "name": "M.Sc. Emiliana Rivera Meza",
+            "role": "Investigadora",
+            "unit": "Centro de Investigación Observatorio del Desarrollo",
+            "specialty": "Envejecimiento",
+            "period": "",
+            "email": "emiliana.rivera@ucr.ac.cr",
+            "photo": "assets/media/equipo/Emiliana-Rivera-Meza.jpg"
+          },
+          {
             "id": "5671",
             "name": "Lic. Henry Lizano Mora",
             "role": "Investigador",

@@ -907,6 +907,7 @@ NAME_NORMALIZATION = {
     "agustin gomez melendez": "MSI. Agustín Gómez Meléndez",
     "ariana coca barrera": "Licda. Ariana Coca Barrera",
     "carlos leonardo chacon rodriguez": "Lic. Carlos Leonardo Chacón Rodríguez",
+    "emiliana rivera meza": "M.Sc. Emiliana Rivera Meza",
     "paula maria ramirez alfaro": "Mag. Paula María Ramírez Alfaro",
     "adrian lara petitdemange": "Dr. Adrián Lara Petitdemange",
     "juan jose alvarado barrientos": "Dr. Juan José Alvarado Barrientos",
@@ -978,6 +979,20 @@ for m in equipo_idx["miembros"]:
         "_rank": sort_rank,
         "_alpha": base_person_key(std_name),
     })
+
+# Incorporaciones adicionales confirmadas al equipo investigador
+grouped_members["investigadores"].append({
+    "id": "emiliana-rivera-meza",
+    "name": "M.Sc. Emiliana Rivera Meza",
+    "role": "Investigadora",
+    "unit": "Centro de Investigación Observatorio del Desarrollo",
+    "specialty": "Envejecimiento",
+    "period": "",
+    "email": "emiliana.rivera@ucr.ac.cr",
+    "photo": "assets/media/equipo/Emiliana-Rivera-Meza.jpg",
+    "_rank": 2,
+    "_alpha": base_person_key("M.Sc. Emiliana Rivera Meza"),
+})
 
 # Agregar tarjeta institucional de Subdirección en proceso de nombramiento en orden jerárquico
 for gid in ("investigadores", "direccion_apoyo", "consejo_cientifico", "consejo_asesor"):

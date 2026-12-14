@@ -1,5 +1,10 @@
 # Registro de Cambios (`CHANGELOG.md`) — Portal Web CIOdD · UCR
 
+## [2.5.1] — 2026-12-14
+
+### Actualización de equipo investigador
+* Incorporada **M.Sc. Emiliana Rivera Meza** (Investigadora · Especialidad: Envejecimiento · `emiliana.rivera@ucr.ac.cr`) con fotografía oficial en la sección **Nosotros → Personas Investigadoras**.
+
 ## [2.5.0] — 2026-12-14
 
 ### Rediseño Editorial Claro con Header Azul UCR (`CI-C-11-2016`)
